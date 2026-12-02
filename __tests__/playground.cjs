@@ -183,5 +183,39 @@ test("YAML playground loads, updates, and copies a starter", { timeout: 30000 },
   await page.locator("#copy-html").click();
   await page.waitForFunction(() => typeof window.copiedHTML === "string");
   assert.match(await page.evaluate(() => window.copiedHTML), /yaml(?:\.min)?\.js/);
+  const readme = (await fs.readFile(path.join(root, "README.md"), "utf8")).replaceAll("\r\n", "\n");
+  const choices = page.getByRole("group", { name: "Starter framework" });
+  const frameworks = ["HTML", "Vanilla JS", "React", "Angular", "Vue", "Svelte", "Solid", "Preact", "Next.js", "Nuxt", "SvelteKit", "Astro", "Web Components"];
+  assert.deepEqual(
+    (await choices.locator("label").allTextContents()).map((label) => label.trim()),
+    frameworks
+  );
+  const [firstChoice, secondChoice, row, codeBox] = await Promise.all([
+    choices.locator("label").nth(0).boundingBox(),
+    choices.locator("label").nth(1).boundingBox(),
+    choices.boundingBox(),
+    page.locator("#get-started .code-box").boundingBox()
+  ]);
+  assert.equal(firstChoice.y, secondChoice.y);
+  assert.ok(secondChoice.x > firstChoice.x && row.y + row.height <= codeBox.y + 1);
+  for (const label of await choices.locator("label").all()) {
+    const name = (await label.innerText()).trim();
+    if (name === "HTML") continue;
+    await label.click();
+    await page.locator("#get-started .copy-button").click();
+    const source = await page.evaluate(() => window.copiedHTML);
+    const lines = await page.locator("#integration-code .byCODEtext").allTextContents();
+    assert.equal(lines.join("\n"), source, name);
+    const file = await page.locator("#starter-filename").innerText();
+    const section = readme.split(" " + name + "</summary>")[1]?.split("</details>")[0];
+    assert.ok(section?.includes(file) && section.includes("\n" + source + "\n"), name + " README quick start");
+    if (name === "SvelteKit") {
+      const [fileDownload] = await Promise.all([page.waitForEvent("download"), page.locator("#download-html").click()]);
+      assert.equal(fileDownload.suggestedFilename(), "+page.svelte");
+      assert.equal(await fs.readFile(await fileDownload.path(), "utf8"), source);
+    }
+  }
+  await choices.locator('label[for="starter-html"]').click();
+  assert.equal(await page.locator("#html-assets").isVisible(), true);
   assert.deepEqual(errors, [], "No uncaught playground errors");
 });

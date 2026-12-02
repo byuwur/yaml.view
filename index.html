@@ -448,10 +448,49 @@
         </div>
       </section>
       <section id="get-started" class="get-started py-5 row gy-4 gx-lg-5" aria-labelledby="get-started-title">
-        <div class="col-lg-3">
+        <div class="col-12">
           <h2 id="get-started-title" class="h2 mb-3">Get started</h2>
+          <fieldset class="starter-list m-0">
+            <legend class="visually-hidden">Starter framework</legend>
+            <input class="btn-check" type="radio" name="starter" id="starter-html" value="html" data-file="yaml.view.html" aria-controls="integration-code" checked />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-html"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-vanilla" value="vanilla" data-file="src/main.js" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-vanilla"><i class="fa-brands fa-js" aria-hidden="true"></i> Vanilla JS</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-react" value="react" data-file="src/App.jsx" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-react"><i class="fa-brands fa-react" aria-hidden="true"></i> React</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-angular" value="angular" data-file="src/main.ts" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-angular"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-vue" value="vue" data-file="src/App.vue" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-vue"><i class="fa-brands fa-vuejs" aria-hidden="true"></i> Vue</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-svelte" value="svelte" data-file="src/App.svelte" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-svelte"><i class="fa-brands fa-svelte" aria-hidden="true"></i> Svelte</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-solid" value="solid" data-file="src/App.jsx" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-solid"><img src="https://github.com/solidjs.png?size=48" width="16" height="16" alt="" loading="lazy" /> Solid</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-preact" value="preact" data-file="src/app.jsx" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-preact"
+              ><img src="https://cdn.jsdelivr.net/gh/preactjs/preact-www@f934b07c6929c03bc72701a9c141afdacfed481e/src/assets/app-icon.png" width="16" height="16" alt="" loading="lazy" /> Preact</label
+            >
+            <input class="btn-check" type="radio" name="starter" id="starter-next" value="next" data-file="app/page.jsx" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-next"><img src="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_dark_background.png" width="16" height="16" alt="" loading="lazy" /> Next.js</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-nuxt" value="vue" data-file="app/app.vue" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-nuxt"
+              ><img src="https://cdn.jsdelivr.net/gh/nuxt/nuxt.com@1f83e35d457732b156cc3be1a6f0c726c1496220/public/icon.png" width="16" height="16" alt="" loading="lazy" /> Nuxt</label
+            >
+            <input class="btn-check" type="radio" name="starter" id="starter-sveltekit" value="svelte" data-file="src/routes/+page.svelte" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-sveltekit"
+              ><img src="https://cdn.jsdelivr.net/gh/sveltejs/svelte.dev@7fb7bc77f670eab419ca992eccc2b8d7b01138f6/apps/svelte.dev/static/favicon.png" width="16" height="16" alt="" loading="lazy" /> SvelteKit</label
+            >
+            <input class="btn-check" type="radio" name="starter" id="starter-astro" value="astro" data-file="src/pages/index.astro" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-astro"><img src="https://github.com/withastro.png?size=48" width="16" height="16" alt="" loading="lazy" /> Astro</label>
+            <input class="btn-check" type="radio" name="starter" id="starter-element" value="element" data-file="src/main.js" aria-controls="integration-code" />
+            <label class="btn btn-sm btn-outline-secondary" for="starter-element"
+              ><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="16" height="16" alt="" loading="lazy" /> Web Components</label
+            >
+          </fieldset>
+        </div>
+        <div class="col-lg-3">
           <p class="text-body-secondary">Copy or download this YAML starter with default settings.</p>
-          <p class="text-body-secondary small">CDN starters require internet access. Local starters need the viewer files beside the HTML.</p>
+          <p id="html-help" class="text-body-secondary small">CDN starters require internet access. Local starters need the viewer files beside the HTML.</p>
           <div class="mb-3">
             <h3 class="h6 mb-2"><a id="latest-release" class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view/releases/latest" target="_blank" rel="noopener">Latest Release</a></h3>
             <div class="d-flex flex-wrap gap-2">
@@ -470,18 +509,139 @@
           ></a>
         </div>
         <div class="col-lg-9">
+          <template id="starter-sources">
+            <textarea id="example-vanilla" data-language="javascript">
+import { createInstance } from "@byuwur/yaml.view";
+import "@byuwur/yaml.view/style.css";
+
+const host = document.createElement("div");
+document.body.append(host);
+const view = createInstance(host, "name: Example");
+await view.ready;
+// Call view.update(value, options) for changes and view.destroy() on unmount.</textarea
+            >
+            <textarea id="example-element" data-language="javascript">
+import { defineElement } from "@byuwur/yaml.view/element";
+import "@byuwur/yaml.view/style.css";
+
+defineElement();
+const element = document.createElement("by-yaml-view");
+element.value = "name: Example";
+document.body.append(element);</textarea
+            >
+            <textarea id="example-react" data-language="jsx">
+import React from "react";
+import YAMLView from "@byuwur/yaml.view/react";
+import "@byuwur/yaml.view/style.css";
+
+export default function App() {
+  const value = "name: Example";
+  return <YAMLView value={value} />;
+}</textarea
+            >
+            <textarea id="example-preact" data-language="jsx">
+import React from "react";
+import YAMLView from "@byuwur/yaml.view/react";
+import "@byuwur/yaml.view/style.css";
+
+export function App() {
+  const value = "name: Example";
+  return <YAMLView value={value} />;
+}
+
+export default App;</textarea
+            >
+            <textarea id="example-vue" data-language="html">
+&lt;script setup>
+import YAMLView from "@byuwur/yaml.view/vue";
+import "@byuwur/yaml.view/style.css";
+
+const value = "name: Example";
+&lt;/script>
+
+<template>
+  <YAMLView :value="value" />
+</template></textarea
+            >
+            <textarea id="example-svelte" data-language="html">
+&lt;script>
+  import YAMLView from "@byuwur/yaml.view/svelte";
+  import "@byuwur/yaml.view/style.css";
+
+  const value = "name: Example";
+&lt;/script>
+
+<YAMLView {value} /></textarea
+            >
+            <textarea id="example-angular" data-language="typescript">
+import { Component } from "@angular/core";
+import { bootstrapApplication } from "@angular/platform-browser";
+import YAMLView from "@byuwur/yaml.view/angular";
+import "@byuwur/yaml.view/style.css";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [YAMLView],
+  template: '<by-yaml-view [value]="value" />'
+})
+class App {
+  value = "name: Example";
+}
+
+bootstrapApplication(App).catch(console.error);</textarea
+            >
+            <textarea id="example-solid" data-language="jsx">
+import YAMLView from "@byuwur/yaml.view/solid";
+import "@byuwur/yaml.view/style.css";
+
+export default function App() {
+  const value = "name: Example";
+  return <YAMLView value={value} />;
+}</textarea
+            >
+            <textarea id="example-next" data-language="jsx">
+"use client";
+
+import React from "react";
+import YAMLView from "@byuwur/yaml.view/react";
+import "@byuwur/yaml.view/style.css";
+
+export default function App() {
+  const value = "name: Example";
+  return <YAMLView value={value} />;
+}</textarea
+            >
+            <textarea id="example-astro" data-language="html">
+---
+import "@byuwur/yaml.view/style.css";
+---
+
+<by-yaml-view></by-yaml-view>
+&lt;script>
+  import { defineElement } from "@byuwur/yaml.view/element";
+  defineElement();
+  const element = document.querySelector("by-yaml-view");
+  if (element) element.value = "name: Example";
+&lt;/script></textarea
+            >
+          </template>
           <div class="code-box border">
-            <div class="code-toolbar bg-body-tertiary px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
-              <div class="btn-group" role="group" aria-label="Integration asset source">
+            <div class="code-toolbar bg-body-tertiary ps-2 pe-3 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div id="html-assets" class="btn-group" role="group" aria-label="Integration asset source">
                 <button class="btn btn-outline-secondary fw-semibold" type="button" data-install="cdn" aria-pressed="true">CDN</button>
                 <button class="btn btn-outline-secondary fw-semibold" type="button" data-install="local" aria-pressed="false">Local files</button>
               </div>
+              <div id="npm-starter" hidden>
+                <span class="font-monospace text-body-secondary user-select-none me-3" aria-hidden="true">&gt;</span><code class="p-0">npm install @byuwur/yaml.view</code>
+                <div id="starter-filename" class="small text-body-secondary"></div>
+              </div>
               <div class="d-flex flex-wrap gap-2">
-                <button id="copy-html" class="btn btn-sm px-3 copy-button btn-outline-secondary fw-semibold" type="button"><i class="fa-solid fa-copy me-1" aria-hidden="true"></i> <span aria-live="polite">Copy HTML</span></button
-                ><button id="download-html" class="btn btn-accent btn-sm px-3 fw-semibold" type="button"><i class="fa-solid fa-download me-1" aria-hidden="true"></i> Download HTML</button>
+                <button id="copy-html" class="btn btn-sm px-3 copy-button btn-outline-secondary fw-semibold" type="button"><i class="fa-solid fa-copy me-1" aria-hidden="true"></i> <span aria-live="polite">Copy code</span></button
+                ><button id="download-html" class="btn btn-accent btn-sm px-3 fw-semibold" type="button"><i class="fa-solid fa-download me-1" aria-hidden="true"></i> Download file</button>
               </div>
             </div>
-            <div id="integration-code" class="integration-code m-0 font-monospace d-block w-100 px-4 py-3 overflow-auto" data-theme="dark" tabindex="0" role="region" aria-label="Complete HTML integration"></div>
+            <div id="integration-code" class="integration-code m-0 font-monospace d-block w-100 px-4 py-3 overflow-auto" data-theme="dark" tabindex="0" role="region" aria-label="Starter code"></div>
             <p id="export-status" class="small text-body-secondary mx-4 my-0" role="status" aria-live="polite"></p>
           </div>
         </div>
@@ -632,6 +792,28 @@
       .nav-link i {
         font-size: 0.875rem;
       }
+      .starter-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+      }
+      .starter-list label {
+        display: inline-flex;
+        padding-inline: 0.375rem;
+        align-items: center;
+        gap: 0.375rem;
+      }
+      .starter-list label i,
+      .starter-list label img {
+        width: 1rem;
+        height: 1rem;
+        font-size: 1rem;
+        line-height: 1;
+        object-fit: contain;
+      }
+      #get-started [hidden] {
+        display: none !important;
+      }
       .copy-button {
         white-space: nowrap;
       }
@@ -644,7 +826,7 @@
         visibility: hidden;
       }
       #copy-html > span::after {
-        content: "Copy HTML";
+        content: "Copy code";
       }
       .btn-accent {
         --bs-btn-bg: var(--accent);
@@ -1142,7 +1324,7 @@
         // ===== INTEGRATION =====
         const jsString = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
         const integrationCode = document.getElementById("integration-code");
-        let integrationHTML = "";
+        let integrationSource = "";
         function downloadText(text, filename, type) {
           const url = URL.createObjectURL(new Blob([text], { type }));
           const link = document.createElement("a");
@@ -1155,21 +1337,41 @@
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
-        function renderIntegration(html) {
-          if (html === integrationHTML) return;
-          integrationHTML = html;
+        function renderIntegration(source, language = "html") {
+          if (source === integrationSource) return;
+          integrationSource = source;
           if (typeof window.byCODEviewer === "function") {
-            byCODEviewer(integrationCode, html, {
-              language: "html",
+            byCODEviewer(integrationCode, source, {
+              language,
               theme: document.documentElement.dataset.bsTheme,
               fontSize: 1,
               toolbar: false,
               displayContainer: false
             });
-          } else integrationCode.textContent = html;
+          } else integrationCode.textContent = source;
         }
         const installButtons = document.querySelectorAll("[data-install]");
-        function updateIntegration(mode = "cdn") {
+        const starterList = document.querySelector(".starter-list");
+        let htmlMode = "cdn";
+        starterList.addEventListener("change", () => updateIntegration());
+        function updateIntegration(mode = htmlMode) {
+          htmlMode = mode;
+          const choice = starterList.querySelector("input:checked");
+          const isHTML = choice.value === "html";
+          document.getElementById("html-assets").hidden = !isHTML;
+          document.getElementById("npm-starter").hidden = isHTML;
+          document.getElementById("starter-filename").textContent = choice.dataset.file;
+          document.getElementById("export-status").textContent = "";
+          const copy = document.getElementById("copy-html");
+          copy.querySelector("span").textContent = "Copy code";
+          copy.removeAttribute("title");
+          document.getElementById("html-help").hidden = !isHTML;
+          if (!isHTML) {
+            const example = document.getElementById("starter-sources").content.getElementById("example-" + choice.value);
+            renderIntegration(example.value, example.dataset.language);
+            document.getElementById("install-note").textContent = choice.value === "preact" ? "Use a Preact project with @preact/preset-vite, which aliases React to preact/compat." : "";
+            return;
+          }
           const cdn = mode === "cdn";
           const base = cdn ? "https://cdn.jsdelivr.net/gh/byuwur/yaml.view@latest/" : "";
           const min = cdn ? ".min" : "";
@@ -1198,7 +1400,6 @@
 </html>`);
           document.getElementById("install-note").textContent = cdn ? "CDN follows the latest release; updates may take time to reach caches." : "Place the HTML beside yaml.js and yaml.css.";
           installButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.install === mode)));
-          document.getElementById("export-status").textContent = "";
         }
         installButtons.forEach((button) => button.addEventListener("click", () => updateIntegration(button.dataset.install)));
         updateIntegration();
@@ -1209,11 +1410,11 @@
           if (starter) button.disabled = true;
           try {
             await writeClipboard(text);
-            if (starter && text !== integrationHTML) return;
+            if (starter && text !== integrationSource) return;
             caption.textContent = "Copied!";
             button.removeAttribute("title");
           } catch {
-            if (starter && text !== integrationHTML) return;
+            if (starter && text !== integrationSource) return;
             selectable.focus();
             if (typeof selectable.select === "function") selectable.select();
             else document.getSelection()?.selectAllChildren(selectable);
@@ -1237,10 +1438,12 @@
           button.addEventListener("focusout", reset);
         });
 
-        document.getElementById("copy-html").addEventListener("click", (event) => copyText(integrationHTML, integrationCode, event.currentTarget));
+        document.getElementById("copy-html").addEventListener("click", (event) => copyText(integrationSource, integrationCode, event.currentTarget));
         document.getElementById("download-html").addEventListener("click", () => {
-          downloadText(integrationHTML, "yaml.view.html", "text/html;charset=UTF-8");
-          document.getElementById("export-status").textContent = "Downloaded. The starter uses default viewer settings.";
+          const choice = starterList.querySelector("input:checked");
+          const filename = choice.dataset.file.split("/").pop();
+          downloadText(integrationSource, filename, choice.value === "html" ? "text/html;charset=UTF-8" : "text/plain;charset=UTF-8");
+          document.getElementById("export-status").textContent = "Downloaded " + filename + ".";
         });
 
         // ===== PLAYGROUND CONTROLS =====
