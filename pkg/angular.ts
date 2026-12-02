@@ -1,0 +1,31 @@
+import { afterNextRender, Component, ElementRef, EventEmitter, inject, Input, Output } from "@angular/core";
+import type { OnChanges, OnDestroy } from "@angular/core";
+import { bindView } from "./binding.mjs";
+import type { Instance, Options, Value } from "./binding.mjs";
+
+@Component({ selector: "by-yaml-view", standalone: true, template: "" })
+export class ViewComponent implements OnChanges, OnDestroy {
+  @Input() value?: Value;
+  @Input() options?: Options;
+  @Output() readonly ready: EventEmitter<Instance> = new EventEmitter();
+  @Output() readonly viewError = new EventEmitter<unknown>();
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private binding?: ReturnType<typeof bindView>;
+
+  get instance(): Instance | undefined { return this.binding?.instance; }
+
+  constructor() {
+    afterNextRender(() => {
+      this.binding = bindView(this.host.nativeElement, {
+        onReady: instance => this.ready.emit(instance),
+        onError: error => this.viewError.emit(error)
+      });
+      this.ngOnChanges();
+    });
+  }
+
+  ngOnChanges(): void { void this.binding?.update(this.value, this.options); }
+  ngOnDestroy(): void { this.binding?.destroy(); }
+}
+
+export default ViewComponent;

@@ -1,0 +1,29 @@
+"use client";
+
+import { createElement, useEffect, useRef } from "react";
+import { bindView } from "./binding.mjs";
+import type { HTMLAttributes, ReactElement } from "react";
+import type { Binding, Callbacks, ViewProps } from "./binding.mjs";
+
+export type Props = ViewProps & Omit<HTMLAttributes<HTMLDivElement>, keyof ViewProps | "children" | "dangerouslySetInnerHTML">;
+
+export default function View({ value, options, onReady, onError, ...attributes }: Props): ReactElement {
+  const host = useRef<HTMLDivElement>(null);
+  const binding = useRef<Binding | null>(null);
+  const callbacks = useRef<Callbacks>({});
+
+  useEffect(() => {
+    binding.current = bindView(host.current!, callbacks.current);
+    return () => {
+      binding.current?.destroy();
+      binding.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    Object.assign(callbacks.current, { onReady, onError });
+    void binding.current?.update(value, options);
+  });
+
+  return createElement("div", { ...attributes, ref: host });
+}

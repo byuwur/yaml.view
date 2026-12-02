@@ -1,0 +1,146 @@
+{
+  "name": "@byuwur/yaml.view",
+  "version": "2.5.0",
+  "description": "Easily integrable YAML Viewer component.",
+  "license": "MIT",
+  "author": "Andres Trujillo [Mateus] byUwUr",
+  "repository": "git+https://github.com/byuwur/yaml.view.git",
+  "main": "./pkg/index.mjs",
+  "types": "./pkg/index.d.mts",
+  "jsdelivr": "yaml.js",
+  "unpkg": "yaml.js",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "yaml.js",
+    "yaml.css",
+    "yaml.themes.css",
+    "pkg/index.mjs",
+    "pkg/binding.mjs",
+    "pkg/*.d.mts",
+    "pkg/View.svelte",
+    "pkg/dist/*.mjs",
+    "pkg/dist/*.d.mts"
+  ],
+  "exports": {
+    ".": "./pkg/index.mjs",
+    "./style.css": {
+      "types": "./pkg/styles.d.mts",
+      "default": "./yaml.css"
+    },
+    "./themes.css": {
+      "types": "./pkg/styles.d.mts",
+      "default": "./yaml.themes.css"
+    },
+    "./react": "./pkg/dist/react.mjs",
+    "./vue": "./pkg/dist/vue.mjs",
+    "./svelte": {
+      "types": "./pkg/svelte.d.mts",
+      "svelte": "./pkg/View.svelte",
+      "browser": "./pkg/dist/svelte.mjs",
+      "node": "./pkg/dist/svelte.server.mjs",
+      "default": "./pkg/dist/svelte.mjs"
+    },
+    "./angular": "./pkg/dist/angular.mjs",
+    "./solid": "./pkg/dist/solid.mjs",
+    "./element": "./pkg/dist/element.mjs",
+    "./yaml.js": {
+      "types": "./pkg/classic.d.mts",
+      "default": "./yaml.js"
+    },
+    "./yaml.css": {
+      "types": "./pkg/styles.d.mts",
+      "default": "./yaml.css"
+    },
+    "./yaml.themes.css": {
+      "types": "./pkg/styles.d.mts",
+      "default": "./yaml.themes.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "prettier": "prettier --write \"**/*.{js,ts,jsx,tsx}\"",
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "lint": "eslint \"{**/*,*}.{js,ts,jsx,tsx}\"",
+    "verify": "npm run prettier --if-present && npm run typecheck --if-present && npm run lint --if-present",
+    "build": "npm run verify && vite build",
+    "build:rollup": "npm run verify && rollup -c",
+    "pack:dev": "npm run build && rm -f *.tgz && npm pack && mv -f *.tgz dev.tgz",
+    "update": "npm cache clean --force && rm -rf node_modules/ && npm install",
+    "update:all": "rm -f package-lock.json && npm run update",
+    "update:allpush": "npm run update:all && git commit -m \"[Update] [Dependencies] Upgrade packages\" -- package.json package-lock.json && git push",
+    "start": "vite",
+    "storybook": "storybook dev -p 6006",
+    "amend": "git commit --amend --no-edit",
+    "amend:add": "git commit -a --amend --no-edit",
+    "amend:addpush": "npm run amend:add && git push --force",
+    "amend:push": "npm run amend && git push --force",
+    "pull:all": "npm run pull:test && npm run pull:qa && npm run pull:main",
+    "pull:main": "git checkout main && git pull",
+    "pull:master": "git checkout master && git pull",
+    "pull:qa": "git checkout qa && git pull",
+    "pull:test": "git checkout test && git pull",
+    "rebase:all": "npm run rebase:test && npm run rebase:qa && npm run rebase:main",
+    "rebase:main": "git checkout main && git pull --rebase",
+    "rebase:master": "git checkout master && git pull --rebase",
+    "rebase:qa": "git checkout qa && git pull --rebase",
+    "rebase:test": "git checkout test && git pull --rebase",
+    "reset:main": "git reset --hard origin/main && git push --force",
+    "reset:master": "git reset --hard origin/master && git push --force",
+    "reset:qa": "git reset --hard origin/qa && git push --force",
+    "reset:test": "git reset --hard origin/test && git push --force",
+    "sync:main": "npm run pull:main && npm run pull:qa && npm run reset:main && npm run pull:test && npm run reset:main && npm run pull:main",
+    "sync:master": "npm run pull:master && npm run pull:qa && npm run reset:master && npm run pull:test && npm run reset:master && npm run pull:master",
+    "sync:qa": "npm run pull:qa && npm run pull:test && npm run reset:qa && npm run pull:master && npm run reset:qa && npm run pull:qa",
+    "sync:test": "npm run pull:test && npm run pull:qa && npm run reset:test && npm run pull:master && npm run reset:test && npm run pull:test",
+    "deploy": "sls deploy",
+    "deploy:main": "sls deploy --stage production --verbose",
+    "deploy:master": "sls deploy --stage production --verbose",
+    "deploy:qa": "sls deploy --stage qa --verbose",
+    "deploy:test": "sls deploy --stage test --verbose",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --colors --forceExit --runInBand",
+    "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --colors --forceExit --runInBand --watchAll=false --watch",
+    "test:clearCache": "jest --clearCache",
+    "test:vitest": "vitest",
+    "prepack": "node pkg/build.mjs",
+    "test:core": "node --test --test-concurrency=1 __tests__/rendering.cjs __tests__/playground.cjs",
+    "verify:package": "node pkg/verify.mjs",
+    "release:build": "node .github/scripts/build.mjs",
+    "release:test": "node --test .github/tests/release.mjs .github/tests/publish-release.mjs .github/tests/cleanup.mjs"
+  },
+  "devDependencies": {
+    "@angular/compiler": "21.2.26",
+    "@angular/compiler-cli": "21.2.26",
+    "@angular/core": "21.2.26",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.3",
+    "playwright": "1.63.0",
+    "svelte": "5.59.2",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "@angular/core": "~21.2.26",
+    "react": "~19.3.1",
+    "solid-js": "~1.9.9",
+    "svelte": "~5.59.2",
+    "vue": "~3.5.46"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  }
+}
