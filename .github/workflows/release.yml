@@ -41,17 +41,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm --prefix .github ci --ignore-scripts --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate exact tag, main ancestry, and release ownership
         if: github.event_name == 'push' && github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/release.mjs --check
       - name: Build release preview or tagged distributions
-        run: node .github/scripts/build.mjs
+        run: npm run release:build
       - name: Test generated release
         timeout-minutes: 5
-        run: npm --prefix .github run release:test
+        run: npm run release:test
       - uses: actions/upload-artifact@v4
         with:
           name: tested-release
@@ -83,3 +83,42 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/release.mjs --publish
+
+  # ===== PUBLISH THE NPM PACKAGE =====
+  publish_npm:
+    if: >-
+      github.ref_type == 'tag' && !cancelled() && needs.build.result == 'success' &&
+      ((github.event_name == 'push' && needs.publish.result == 'success') ||
+       github.event_name == 'workflow_dispatch')
+    needs: [build, publish]
+    runs-on: ubuntu-24.04
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify tag and package on main
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          const pkg = JSON.parse(readFileSync("package.json"));
+          const source = readFileSync(pkg.jsdelivr, "utf8");
+          const version = source.match(/\.VERSION = "([\d.]+)"/)[1];
+          assert.equal(process.env.GITHUB_REF_NAME, "v" + version);
+          assert.equal(pkg.version, (version + ".0.0").split(".").slice(0, 3).join("."));
+          NODE
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify:package
+      - run: npm publish dist/npm/*.tgz --access public --ignore-scripts

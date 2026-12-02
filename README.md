@@ -199,20 +199,21 @@ Legacy integrations can use `#byVIEWtheme` or a detected `yaml.light.css` / `yam
 
 ## Checks and releases
 
-Use Node.js 22+ and run these commands from the repository root. For playground checks, place sibling checkouts of `spa.js` at `@latest`, `code.view` at `@latest` next to this repository.
+Use Node.js 24 LTS and run these commands from the repository root. For playground checks, place sibling checkouts of `spa.js` at `@latest`, `code.view` at `@latest` next to this repository.
 
 ```sh
-npm --prefix .github ci --ignore-scripts --no-audit --no-fund
-node .github/node_modules/playwright/cli.js install chromium
-export NODE_PATH="$PWD/.github/node_modules"
-node --test --test-concurrency=1 __tests__/rendering.cjs __tests__/playground.cjs
+npm ci
+npx playwright install chromium
+npm run test:core
 node .github/scripts/build.mjs --tag v0.0.0-local
-npm --prefix .github run release:test
+npm run release:test
 ```
 
-In PowerShell, replace the `export` line with `$env:NODE_PATH = "$PWD/.github/node_modules"`. [CI](.github/workflows/rendering.yml) runs Chromium, Firefox and WebKit by default. Manual runs can target one browser.
+[CI](.github/workflows/rendering.yml) runs Chromium, Firefox and WebKit by default. Manual runs can target one browser.
 
 The [release workflow](.github/workflows/release.yml) tests the regular and minified ZIPs. Both contain the runtime files, README and license. The build manifest records the version and source commit. The local build writes `dist/assets/` and `dist/RELEASE_NOTES.md`. Use `--offline` for local minification. Publish by pushing a version tag matching the library’s `VERSION` (for example, `v2` for version 2).
+
+Run `npm run verify:package` to pack, install and check this package in a fresh consumer. It prints the tested tarball path and SHA-512. For the first public npm release, run `npm publish <verified-tarball-path> --access public --ignore-scripts`. For subsequent releases, configure the npm trusted publisher for this repository, workflow `release.yml`, environment `npm`. Pushing a matching version tag publishes the verified npm tarball after the GitHub Release succeeds. To retry an unpublished npm version, dispatch the workflow on that tag.
 
 ## Related projects
 

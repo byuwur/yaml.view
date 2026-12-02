@@ -1,6 +1,6 @@
 /**
  * @file Package tracked runtime files, minify authored assets, and generate release notes/checksums.
- * Run npm --prefix .github ci, then node .github/scripts/build.mjs --tag v0.0.0-local.
+ * Run npm ci, then npm run release:build -- --tag v0.0.0-local.
  * --offline uses local esbuild only.
  * Runtime libraries remain independent of this private build toolchain.
  */

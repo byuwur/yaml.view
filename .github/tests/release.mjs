@@ -74,7 +74,7 @@ for (const archive of manifest.packages)
         ...process.env,
         SPA_JS_TREE: "",
         SPA_PHP_TREE: "",
-        NODE_PATH: path.join(root, ".github/node_modules")
+        NODE_PATH: path.join(root, "node_modules")
       };
       // Start an independent runner; inheriting NODE_TEST_CONTEXT uses the parent's internal protocol.
       delete environment.NODE_TEST_CONTEXT;

@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 test("failed builds clean their private stage and preserve existing output", { timeout: 30000 }, async () => {
   // ===== TEMPORARY RELEASE FIXTURE =====
   const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "release-cleanup-"));
-  const modules = path.join(temporary, ".github/node_modules");
+  const modules = path.join(temporary, "node_modules");
   let linked = false;
   try {
     await fs.cp(path.join(root, ".github/scripts"), path.join(temporary, ".github/scripts"), {
@@ -35,7 +35,7 @@ test("failed builds clean their private stage and preserve existing output", { t
       };
       await fs.writeFile(path.join(temporary, ".github/release.json"), JSON.stringify(config));
     }
-    await fs.writeFile(path.join(temporary, ".gitignore"), ".github/node_modules/\ndist/\n");
+    await fs.writeFile(path.join(temporary, ".gitignore"), "node_modules/\ndist/\n");
     await fs.writeFile(path.join(temporary, "README.md"), "Cleanup fixture\n");
     await fs.writeFile(path.join(temporary, "LICENSE.md"), "Fixture license\n");
     await fs.writeFile(path.join(temporary, "fixture.js"), "window.cleanupFixture = true;\n");
@@ -59,7 +59,7 @@ test("failed builds clean their private stage and preserve existing output", { t
     git("add", ".");
     git("commit", "--quiet", "-m", "Cleanup fixture");
     if (kind !== "history") {
-      await fs.symlink(path.join(root, ".github/node_modules"), modules, process.platform === "win32" ? "junction" : "dir");
+      await fs.symlink(path.join(root, "node_modules"), modules, process.platform === "win32" ? "junction" : "dir");
       linked = true;
     }
     const output = path.join(temporary, "dist/assets");

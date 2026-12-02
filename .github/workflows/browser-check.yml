@@ -40,9 +40,7 @@ jobs:
           node-version: 22
       - name: Install locked test tools
         working-directory: yaml.view
-        run: npm --prefix .github ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run core browser checks
         working-directory: yaml.view
-        env:
-          NODE_PATH: ${{ github.workspace }}/yaml.view/.github/node_modules
-        run: node --test --test-concurrency=1 __tests__/rendering.cjs __tests__/playground.cjs
+        run: npm run test:core
