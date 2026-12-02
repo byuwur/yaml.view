@@ -11,7 +11,7 @@
   if (global.byYAMLviewer?.initialized) return;
 
   // ===== METADATA =====
-  byYAMLviewer.VERSION = "2.5"; // 2026-11-26
+  byYAMLviewer.VERSION = "2.6"; // 2026-12-01
   // Mirrored helpers are checked by code.view/.github/scripts/check-family.mjs.
   const componentName = "YAML.view";
   const themeFile = "yaml";
