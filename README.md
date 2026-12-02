@@ -199,7 +199,7 @@ Legacy integrations can use `#byVIEWtheme` or a detected `yaml.light.css` / `yam
 
 ## Checks and releases
 
-Use Node.js 24 LTS and run these commands from the repository root. For playground checks, place sibling checkouts of `spa.js` at `@latest`, `code.view` at `@latest` next to this repository.
+Use Node.js 24 LTS and run these commands from the repository root. For playground checks, check out the companion repositories beside this repository using the tags in [the rendering workflow](.github/workflows/rendering.yml).
 
 ```sh
 npm ci
