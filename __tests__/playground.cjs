@@ -142,12 +142,12 @@ test("YAML playground loads, updates, and copies a starter", { timeout: 30000 },
   await sizeField.press("Tab");
   const increase = preview.getByRole("button", { name: "Increase text size" });
   await preview.locator(".byVIEWfontSize:disabled").filter({ hasText: "A+" }).waitFor();
-  await preview.getByRole("button", { name: "Decrease text size" }).click();
+  await preview.getByRole("button", { name: "Decrease text size" }).press("Enter");
   await page.locator("#preview-leading").click();
   await page.locator("#preview-leading").pressSequentially("1.7");
   await page.locator("#preview-leading").press("Tab");
   assert.equal(await increase.isEnabled(), true);
-  await preview.getByRole("button", { name: "Reset text size" }).click();
+  await preview.getByRole("button", { name: "Reset text size" }).press("Enter");
   await preview.locator(".byVIEWfontSize:disabled").filter({ hasText: "A+" }).waitFor();
   await sizeField.click();
   await sizeField.press("ControlOrMeta+a");
