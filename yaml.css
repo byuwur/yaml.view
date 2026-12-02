@@ -205,6 +205,7 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
+  gap: 0.375em 0.5em;
 }
 .byYAMLdocument.byVIEWbottom > .byVIEWtoolbar {
   top: auto;
@@ -253,8 +254,7 @@
   width: 100%;
 }
 .byYAMLdocument.byVIEWcompact > .byVIEWtoolbar .byVIEWcontrols:has(.byVIEWcopySlot) {
-  /* Wrap the controls as a group independently of the hovered caption. */
-  flex: 1 1 16em;
+  flex: auto;
   width: auto;
 }
 .byYAMLdocument > .byVIEWtoolbar button {
@@ -299,8 +299,9 @@
   display: flex;
   justify-content: flex-end;
   flex: 1 1 0;
-  /* Leave room for the icon and "Copied!" when the controls wrap. */
-  min-width: min(100%, calc(7ch + 2.5em));
+  /* Measure the group with room for "Copied!". Longer hover labels use spare space. */
+  width: 0;
+  min-width: calc(7ch + 2.5em);
   max-width: max-content;
 }
 .byYAMLdocument > .byVIEWtoolbar .byVIEWcopy {
