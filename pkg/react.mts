@@ -7,7 +7,7 @@ import type { Binding, Callbacks, ViewProps } from "./binding.mjs";
 
 export type Props = ViewProps & Omit<HTMLAttributes<HTMLDivElement>, keyof ViewProps | "children" | "dangerouslySetInnerHTML">;
 
-export default function View({ value, options, onReady, onError, ...attributes }: Props): ReactElement {
+export default function YAMLview({ value, options, onReady, onError, ...attributes }: Props): ReactElement {
   const host = useRef<HTMLDivElement>(null);
   const binding = useRef<Binding | null>(null);
   const callbacks = useRef<Callbacks>({});

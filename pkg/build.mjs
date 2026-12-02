@@ -50,9 +50,9 @@ try {
   await emit("angular.mjs", await readFile(path.join(staging, "angular.js"), "utf8"));
   await emit("angular.d.mts", await readFile(path.join(staging, "angular.d.ts"), "utf8"));
 
-  const source = await readFile(path.join(pkg, "View.svelte"), "utf8");
+  const source = await readFile(path.join(pkg, "YAMLview.svelte"), "utf8");
   for (const generate of ["client", "server"]) {
-    const { js } = compile(source, { filename: "View.svelte", generate });
+    const { js } = compile(source, { filename: "YAMLview.svelte", generate });
     await emit(generate === "client" ? "svelte.mjs" : "svelte.server.mjs", js.code + "\n");
   }
 } finally {

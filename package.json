@@ -19,7 +19,7 @@
     "pkg/index.mjs",
     "pkg/binding.mjs",
     "pkg/*.d.mts",
-    "pkg/View.svelte",
+    "pkg/YAMLview.svelte",
     "pkg/dist/*.mjs",
     "pkg/dist/*.d.mts"
   ],
@@ -37,7 +37,7 @@
     "./vue": "./pkg/dist/vue.mjs",
     "./svelte": {
       "types": "./pkg/svelte.d.mts",
-      "svelte": "./pkg/View.svelte",
+      "svelte": "./pkg/YAMLview.svelte",
       "browser": "./pkg/dist/svelte.mjs",
       "node": "./pkg/dist/svelte.server.mjs",
       "default": "./pkg/dist/svelte.mjs"

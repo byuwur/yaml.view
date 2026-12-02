@@ -529,66 +529,66 @@ await view.ready;
 import { defineElement } from "@byuwur/yaml.view/element";
 import "@byuwur/yaml.view/style.css";
 
-defineElement();
-const element = document.createElement("by-yaml-view");
+const YAMLview = defineElement();
+const element = new YAMLview();
 element.value = "name: Example";
 document.body.append(element);</textarea
             >
             <textarea id="example-react" data-language="jsx">
 import React from "react";
-import YAMLView from "@byuwur/yaml.view/react";
+import YAMLview from "@byuwur/yaml.view/react";
 import "@byuwur/yaml.view/style.css";
 
 export default function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }</textarea
             >
             <textarea id="example-preact" data-language="jsx">
 import React from "react";
-import YAMLView from "@byuwur/yaml.view/react";
+import YAMLview from "@byuwur/yaml.view/react";
 import "@byuwur/yaml.view/style.css";
 
 export function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }
 
 export default App;</textarea
             >
             <textarea id="example-vue" data-language="html">
 &lt;script setup>
-import YAMLView from "@byuwur/yaml.view/vue";
+import YAMLview from "@byuwur/yaml.view/vue";
 import "@byuwur/yaml.view/style.css";
 
 const value = "name: Example";
 &lt;/script>
 
 <template>
-  <YAMLView :value="value" />
+  <YAMLview :value="value" />
 </template></textarea
             >
             <textarea id="example-svelte" data-language="html">
 &lt;script>
-  import YAMLView from "@byuwur/yaml.view/svelte";
+  import YAMLview from "@byuwur/yaml.view/svelte";
   import "@byuwur/yaml.view/style.css";
 
   const value = "name: Example";
 &lt;/script>
 
-<YAMLView {value} /></textarea
+<YAMLview {value} /></textarea
             >
             <textarea id="example-angular" data-language="typescript">
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import YAMLView from "@byuwur/yaml.view/angular";
+import YAMLview from "@byuwur/yaml.view/angular";
 import "@byuwur/yaml.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [YAMLView],
-  template: '<by-yaml-view [value]="value" />'
+  imports: [YAMLview],
+  template: '<YAMLview [value]="value" />'
 })
 class App {
   value = "name: Example";
@@ -597,37 +597,36 @@ class App {
 bootstrapApplication(App).catch(console.error);</textarea
             >
             <textarea id="example-solid" data-language="jsx">
-import YAMLView from "@byuwur/yaml.view/solid";
+import YAMLview from "@byuwur/yaml.view/solid";
 import "@byuwur/yaml.view/style.css";
 
 export default function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }</textarea
             >
             <textarea id="example-next" data-language="jsx">
 "use client";
 
 import React from "react";
-import YAMLView from "@byuwur/yaml.view/react";
+import YAMLview from "@byuwur/yaml.view/react";
 import "@byuwur/yaml.view/style.css";
 
 export default function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }</textarea
             >
             <textarea id="example-astro" data-language="html">
 ---
+import { YAMLview } from "@byuwur/yaml.view/element";
 import "@byuwur/yaml.view/style.css";
 ---
 
-<by-yaml-view></by-yaml-view>
+<YAMLview value={"name: Example"} />
 &lt;script>
   import { defineElement } from "@byuwur/yaml.view/element";
   defineElement();
-  const element = document.querySelector("by-yaml-view");
-  if (element) element.value = "name: Example";
 &lt;/script></textarea
             >
           </template>

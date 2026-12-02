@@ -73,12 +73,12 @@ await view.ready;
 
 ```jsx
 import React from "react";
-import YAMLView from "@byuwur/yaml.view/react";
+import YAMLview from "@byuwur/yaml.view/react";
 import "@byuwur/yaml.view/style.css";
 
 export default function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }
 ```
 
@@ -92,14 +92,14 @@ export default function App() {
 ```typescript
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import YAMLView from "@byuwur/yaml.view/angular";
+import YAMLview from "@byuwur/yaml.view/angular";
 import "@byuwur/yaml.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [YAMLView],
-  template: '<by-yaml-view [value]="value" />'
+  imports: [YAMLview],
+  template: '<YAMLview [value]="value" />'
 })
 class App {
   value = "name: Example";
@@ -117,14 +117,14 @@ bootstrapApplication(App).catch(console.error);
 
 ```vue
 <script setup>
-import YAMLView from "@byuwur/yaml.view/vue";
+import YAMLview from "@byuwur/yaml.view/vue";
 import "@byuwur/yaml.view/style.css";
 
 const value = "name: Example";
 </script>
 
 <template>
-  <YAMLView :value="value" />
+  <YAMLview :value="value" />
 </template>
 ```
 
@@ -137,13 +137,13 @@ const value = "name: Example";
 
 ```svelte
 <script>
-  import YAMLView from "@byuwur/yaml.view/svelte";
+  import YAMLview from "@byuwur/yaml.view/svelte";
   import "@byuwur/yaml.view/style.css";
 
   const value = "name: Example";
 </script>
 
-<YAMLView {value} />
+<YAMLview {value} />
 ```
 
 </details>
@@ -154,12 +154,12 @@ const value = "name: Example";
 `src/App.jsx`
 
 ```jsx
-import YAMLView from "@byuwur/yaml.view/solid";
+import YAMLview from "@byuwur/yaml.view/solid";
 import "@byuwur/yaml.view/style.css";
 
 export default function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }
 ```
 
@@ -174,12 +174,12 @@ Use a Preact project with `@preact/preset-vite`, which aliases React to `preact/
 
 ```jsx
 import React from "react";
-import YAMLView from "@byuwur/yaml.view/react";
+import YAMLview from "@byuwur/yaml.view/react";
 import "@byuwur/yaml.view/style.css";
 
 export function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }
 
 export default App;
@@ -196,12 +196,12 @@ export default App;
 "use client";
 
 import React from "react";
-import YAMLView from "@byuwur/yaml.view/react";
+import YAMLview from "@byuwur/yaml.view/react";
 import "@byuwur/yaml.view/style.css";
 
 export default function App() {
   const value = "name: Example";
-  return <YAMLView value={value} />;
+  return <YAMLview value={value} />;
 }
 ```
 
@@ -214,14 +214,14 @@ export default function App() {
 
 ```vue
 <script setup>
-import YAMLView from "@byuwur/yaml.view/vue";
+import YAMLview from "@byuwur/yaml.view/vue";
 import "@byuwur/yaml.view/style.css";
 
 const value = "name: Example";
 </script>
 
 <template>
-  <YAMLView :value="value" />
+  <YAMLview :value="value" />
 </template>
 ```
 
@@ -234,13 +234,13 @@ const value = "name: Example";
 
 ```svelte
 <script>
-  import YAMLView from "@byuwur/yaml.view/svelte";
+  import YAMLview from "@byuwur/yaml.view/svelte";
   import "@byuwur/yaml.view/style.css";
 
   const value = "name: Example";
 </script>
 
-<YAMLView {value} />
+<YAMLview {value} />
 ```
 
 </details>
@@ -252,15 +252,14 @@ const value = "name: Example";
 
 ```astro
 ---
+import { YAMLview } from "@byuwur/yaml.view/element";
 import "@byuwur/yaml.view/style.css";
 ---
 
-<by-yaml-view></by-yaml-view>
+<YAMLview value={"name: Example"} />
 <script>
   import { defineElement } from "@byuwur/yaml.view/element";
   defineElement();
-  const element = document.querySelector("by-yaml-view");
-  if (element) element.value = "name: Example";
 </script>
 ```
 
@@ -269,14 +268,16 @@ import "@byuwur/yaml.view/style.css";
 <details>
 <summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
 
+The native HTML tag is `<by-yaml-view>`. `defineElement()` registers it and returns its constructor.
+
 `src/main.js`
 
 ```javascript
 import { defineElement } from "@byuwur/yaml.view/element";
 import "@byuwur/yaml.view/style.css";
 
-defineElement();
-const element = document.createElement("by-yaml-view");
+const YAMLview = defineElement();
+const element = new YAMLview();
 element.value = "name: Example";
 document.body.append(element);
 ```

@@ -14,11 +14,13 @@ export interface ViewElement extends HTMLElement {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions): void;
 }
 
+export const YAMLview = "by-yaml-view";
+
 declare global {
-  interface HTMLElementTagNameMap { "by-yaml-view": ViewElement; }
+  interface HTMLElementTagNameMap { [YAMLview]: ViewElement; }
 }
 
-export function defineElement(tagName = "by-yaml-view"): new () => ViewElement {
+export function defineElement(tagName: string = YAMLview): new () => ViewElement {
   const registry = globalThis.customElements;
   if (!registry) throw new Error("Call defineElement() in a browser with Custom Elements support.");
   const installed = registry.get(tagName);

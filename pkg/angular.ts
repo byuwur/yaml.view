@@ -3,8 +3,8 @@ import type { OnChanges, OnDestroy } from "@angular/core";
 import { bindView } from "./binding.mjs";
 import type { Instance, Options, Value } from "./binding.mjs";
 
-@Component({ selector: "by-yaml-view", standalone: true, template: "" })
-export class ViewComponent implements OnChanges, OnDestroy {
+@Component({ selector: "YAMLview, by-yaml-view", standalone: true, template: "" })
+export class YAMLview implements OnChanges, OnDestroy {
   @Input() value?: Value;
   @Input() options?: Options;
   @Output() readonly ready: EventEmitter<Instance> = new EventEmitter();
@@ -28,4 +28,5 @@ export class ViewComponent implements OnChanges, OnDestroy {
   ngOnDestroy(): void { this.binding?.destroy(); }
 }
 
-export default ViewComponent;
+export { YAMLview as ViewComponent };
+export default YAMLview;

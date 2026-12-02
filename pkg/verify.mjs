@@ -35,9 +35,11 @@ try {
 
   // Bundle from the installed consumer and exercise the same public entry a browser application imports.
   await build({ absWorkingDir: consumer, stdin: { contents: imports + `
-    import {defineElement} from "${pkg.name}/element";
+    import {YAMLview, defineElement} from "${pkg.name}/element";
+    const Element = defineElement();
+    const host = new Element();
+    if (host.localName !== YAMLview) throw Error("Unexpected custom element name");
     defineElement("package-test");
-    const host = document.createElement("package-test");
     host.value = ${JSON.stringify(sample)};
     host.addEventListener("ready", () => document.body.dataset.ready = "true");
     host.addEventListener("view-error", e => document.body.dataset.error = String(e.detail));
@@ -55,7 +57,7 @@ try {
     await page.goto("http://fixture.test/");
     await page.waitForFunction(() => document.body.dataset.ready || document.body.dataset.error);
     assert.equal(await page.locator("body").getAttribute("data-error"), null);
-    assert.ok(await page.locator("package-test").evaluate(host => host.textContent.includes("PACKAGE_SAMPLE") ||
+    assert.ok(await page.locator("by-yaml-view").evaluate(host => host.textContent.includes("PACKAGE_SAMPLE") ||
       [...host.querySelectorAll("textarea")].some(field => field.value.includes("PACKAGE_SAMPLE"))));
   } finally { await browser.close(); }
   const digest = "sha512-" + createHash("sha512").update(await readFile(artifact)).digest("base64");
