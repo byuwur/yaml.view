@@ -1,8 +1,8 @@
-import { bindView } from "./binding.mjs";
 import type { Binding, Instance, Options, Value } from "./binding.mjs";
+import { bindView } from "./binding.mjs";
 
 type ViewEvents = HTMLElementEventMap & {
-  "ready": CustomEvent<Instance>;
+  ready: CustomEvent<Instance>;
   "view-error": CustomEvent<unknown>;
 };
 
@@ -17,7 +17,9 @@ export interface ViewElement extends HTMLElement {
 export const YAMLview = "by-yaml-view";
 
 declare global {
-  interface HTMLElementTagNameMap { [YAMLview]: ViewElement; }
+  interface HTMLElementTagNameMap {
+    [YAMLview]: ViewElement;
+  }
 }
 
 export function defineElement(tagName: string = YAMLview): new () => ViewElement {
@@ -32,13 +34,19 @@ export function defineElement(tagName: string = YAMLview): new () => ViewElement
     #options?: Options;
     #binding?: Binding;
 
-    get instance() { return this.#binding?.instance; }
-    get value() { return this.#value; }
+    get instance() {
+      return this.#binding?.instance;
+    }
+    get value() {
+      return this.#value;
+    }
     set value(value) {
       this.#value = value;
       this.#update();
     }
-    get options() { return this.#options; }
+    get options() {
+      return this.#options;
+    }
     set options(value) {
       this.#options = value;
       this.#update();
@@ -61,8 +69,8 @@ export function defineElement(tagName: string = YAMLview): new () => ViewElement
         Reflect.set(this, key, value);
       }
       this.#binding = bindView(this, {
-        onReady: detail => this.dispatchEvent(new CustomEvent("ready", { detail })),
-        onError: detail => this.dispatchEvent(new CustomEvent("view-error", { detail }))
+        onReady: (detail) => this.dispatchEvent(new CustomEvent("ready", { detail })),
+        onError: (detail) => this.dispatchEvent(new CustomEvent("view-error", { detail }))
       });
       this.#update();
     }

@@ -1,7 +1,7 @@
+import { formatDiagnostics, performCompilation } from "@angular/compiler-cli";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { formatDiagnostics, performCompilation } from "@angular/compiler-cli";
 import { compile } from "svelte/compiler";
 import ts from "typescript";
 
@@ -44,7 +44,7 @@ try {
       compilationMode: "partial"
     }
   });
-  if (diagnostics.some(diagnostic => diagnostic.category === ts.DiagnosticCategory.Error)) {
+  if (diagnostics.some((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error)) {
     throw new Error(formatDiagnostics(diagnostics));
   }
   await emit("angular.mjs", await readFile(path.join(staging, "angular.js"), "utf8"));

@@ -9,8 +9,7 @@ export function bindView(host, callbacks = {}) {
     if (disposed) return;
     const next = { ...options };
     const keys = Object.keys(next);
-    if (previousOptions && Object.is(value, previousValue) && keys.length === Object.keys(previousOptions).length &&
-        keys.every(key => Object.hasOwn(previousOptions, key) && Object.is(next[key], previousOptions[key]))) return;
+    if (previousOptions && Object.is(value, previousValue) && keys.length === Object.keys(previousOptions).length && keys.every((key) => Object.hasOwn(previousOptions, key) && Object.is(next[key], previousOptions[key]))) return;
 
     const current = ++revision;
     previousValue = value;
@@ -38,7 +37,9 @@ export function bindView(host, callbacks = {}) {
   }
 
   return {
-    get instance() { return instance; },
+    get instance() {
+      return instance;
+    },
     update,
     destroy() {
       if (disposed) return;
