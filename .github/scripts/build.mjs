@@ -1,4 +1,9 @@
 /**
+ * File: .github/scripts/build.mjs
+ * Desc: Package tracked runtime files, minify authored assets, and generate release notes/checksums.
+ * Deps: esbuild, fflate, node:assert/strict, node:child_process, node:fs/promises, node:path, node:url, node:util, ./release.mjs.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ *
  * @file Package tracked runtime files, minify authored assets, and generate release notes/checksums.
  * Run npm ci, then npm run release:build -- --tag v0.0.0-local.
  * --offline uses local esbuild only.

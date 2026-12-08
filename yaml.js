@@ -2,7 +2,9 @@
 /*
  * File: yaml.js
  * Desc: Standalone YAML.view. No runtime dependencies.
+ * Deps: None.
  * Copyright (c) 2026 Andres Trujillo [Mateus] byUwUr
+ *
  * https://github.com/byuwur/yaml.view
  * MIT License (see LICENSE).
  */

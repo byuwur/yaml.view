@@ -1,3 +1,10 @@
+/*
+ * File: pkg/solid.mts
+ * Desc: Connects Solid props and cleanup to the package binding.
+ * Deps: solid-js, solid-js/web, ./binding.mjs.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 import type { JSX } from "solid-js";
 import { createComponent, createEffect, mergeProps, onCleanup, onMount, splitProps } from "solid-js";
 import { Dynamic } from "solid-js/web";

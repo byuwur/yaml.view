@@ -1,3 +1,10 @@
+/*
+ * File: pkg/binding.mjs
+ * Desc: Mounts, updates and disposes an instance on a host element.
+ * Deps: ./index.mjs.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 export function bindView(host, callbacks = {}) {
   let instance;
   let revision = 0;

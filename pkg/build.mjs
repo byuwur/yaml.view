@@ -1,3 +1,10 @@
+/*
+ * File: pkg/build.mjs
+ * Desc: Builds the package distribution, including framework adapters and type declarations.
+ * Deps: @angular/compiler-cli, node:fs/promises, node:path, node:url, svelte/compiler, typescript.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 import { formatDiagnostics, performCompilation } from "@angular/compiler-cli";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";

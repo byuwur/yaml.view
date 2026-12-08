@@ -1,3 +1,10 @@
+/*
+ * File: pkg/element.mts
+ * Desc: Implements the custom element and its mount and disconnect lifecycle.
+ * Deps: ./binding.mjs.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 import type { Binding, Instance, Options, Value } from "./binding.mjs";
 import { bindView } from "./binding.mjs";
 

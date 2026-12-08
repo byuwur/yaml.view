@@ -1,6 +1,8 @@
 /*
  * File: __tests__/playground.cjs
  * Desc: One smoke check for the real playground's preview and copied starter.
+ * Deps: node:assert/strict, node:fs/promises, node:path, node:test, playwright.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
  */
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");

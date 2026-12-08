@@ -1,3 +1,10 @@
+/*
+ * File: pkg/index.mjs
+ * Desc: Exports the package entry points for ES module consumers.
+ * Deps: ../yaml.js.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 if (typeof window !== "undefined") await import("../yaml.js");
 
 export const byYAMLviewer =

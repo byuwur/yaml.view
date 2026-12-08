@@ -1,3 +1,10 @@
+/*
+ * File: pkg/binding.d.mts
+ * Desc: Defines the binding lifecycle, component props and callback types.
+ * Deps: ./index.mjs.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 import type { Instance, Options, Value } from "./index.mjs";
 export type { Instance, Options, Value };
 

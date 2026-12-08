@@ -1,4 +1,10 @@
 # YAML.view
+<!--
+  File: README.md
+  Desc: Introduces YAML.view and documents its usage and setup.
+  Deps: None.
+  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+-->
 
 Explore mappings, sequences, scalar values, and aliases as a collapsible tree. Complex keys and shared or cyclic aliases keep their meaning.
 
