@@ -7,7 +7,7 @@
 
 /* byuwur was here */
 
-/* Monokai is the default. Classes select mode; named data-theme values select a palette.
+/* GitHub is the default. Classes select mode; named data-theme values select a palette.
    data-theme="light" / "dark" remain mode aliases and override mode classes. */
 
 /* ===== VIEWER ===== */
@@ -524,38 +524,6 @@
 .byYAMLdocument[data-theme="light"] {
   color-scheme: light;
   --by-view-toggle-position: -100%;
-  --by-view-muted: #887;
-  --by-view-bg: #ffe;
-  --by-view-text: #222;
-  --by-view-border: #ddc;
-  --by-view-secondary: #665;
-  --by-view-accent: #078;
-  --by-view-alt: #eed;
-  --by-view-string: #670;
-  --by-view-literal: #74b;
-  --by-view-error: #c26;
-}
-
-/* ===== DARK ===== */
-.byYAMLdocument.dark:not([data-theme="light"]),
-.byYAMLdocument[data-theme="dark"] {
-  color-scheme: dark;
-  --by-view-toggle-position: 0%;
-  --by-view-muted: #776;
-  --by-view-bg: #222;
-  --by-view-text: #ffe;
-  --by-view-border: #444;
-  --by-view-secondary: #aa8;
-  --by-view-accent: #6de;
-  --by-view-alt: #333;
-  --by-view-string: #ed7;
-  --by-view-literal: #a8f;
-  --by-view-error: #f27;
-}
-
-/* ===== GITHUB ===== */
-/* Light */
-.byYAMLdocument[data-theme="github"]:not(.dark) {
   --by-view-muted: #566;
   --by-view-bg: #fff;
   --by-view-text: #222;
@@ -567,8 +535,12 @@
   --by-view-literal: #85d;
   --by-view-error: #a12;
 }
-/* Dark */
-.byYAMLdocument.dark[data-theme="github"] {
+
+/* ===== DARK ===== */
+.byYAMLdocument.dark:not([data-theme="light"]),
+.byYAMLdocument[data-theme="dark"] {
+  color-scheme: dark;
+  --by-view-toggle-position: 0%;
   --by-view-muted: #999;
   --by-view-bg: #111;
   --by-view-text: #eef;
@@ -579,6 +551,34 @@
   --by-view-string: #adf;
   --by-view-literal: #caf;
   --by-view-error: #f77;
+}
+
+/* ===== MONOKAI ===== */
+/* Light */
+.byYAMLdocument[data-theme="monokai"]:not(.dark) {
+  --by-view-muted: #887;
+  --by-view-bg: #ffe;
+  --by-view-text: #222;
+  --by-view-border: #ddc;
+  --by-view-secondary: #665;
+  --by-view-accent: #078;
+  --by-view-alt: #eed;
+  --by-view-string: #670;
+  --by-view-literal: #74b;
+  --by-view-error: #c26;
+}
+/* Dark */
+.byYAMLdocument.dark[data-theme="monokai"] {
+  --by-view-muted: #776;
+  --by-view-bg: #222;
+  --by-view-text: #ffe;
+  --by-view-border: #444;
+  --by-view-secondary: #aa8;
+  --by-view-accent: #6de;
+  --by-view-alt: #333;
+  --by-view-string: #ed7;
+  --by-view-literal: #a8f;
+  --by-view-error: #f27;
 }
 
 /* ===== SOLARIZED ===== */

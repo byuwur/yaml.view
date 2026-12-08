@@ -151,8 +151,8 @@
                         <label class="form-label mt-3" for="preview-palette">Color palette</label>
                         <select id="preview-palette" class="form-select">
                           <optgroup label="Essentials">
-                            <option value="monokai">Monokai (default)</option>
-                            <option value="github">GitHub</option>
+                            <option value="github" selected>GitHub (default)</option>
+                            <option value="monokai">Monokai</option>
                             <option value="solarized">Solarized</option>
                             <option value="high-contrast">High Contrast</option>
                           </optgroup>
@@ -1658,7 +1658,7 @@ import "@byuwur/yaml.view/style.css";
             clearTimeout(themeTimer);
             if (!target()) return;
             if (
-              !["monokai", "github", "solarized", "high-contrast", "custom"].includes(palette.value) &&
+              !["github", "monokai", "solarized", "high-contrast", "custom"].includes(palette.value) &&
               !themesWarned &&
               frame.contentWindow.getComputedStyle(frame.contentDocument.documentElement).getPropertyValue(`--by-${name}-themes-loaded`).trim() !== "1"
             ) {
