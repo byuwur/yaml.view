@@ -64,10 +64,44 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # ===== CHECK THE RELEASE COMMIT ON MAIN =====
+  main_checks:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Wait for the main push checks on the tagged commit
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs"
+          while true; do
+            result=$(gh api --method GET "$endpoint" -f event=push -f branch=main -f head_sha="$GITHUB_SHA" -F per_page=1 \
+              --jq '.workflow_runs[0] | if . == null then "missing" elif .status == "completed" then (.conclusion // "unknown") else "pending" end')
+            echo "main checks for $GITHUB_SHA: $result"
+            case "$result" in
+              success) exit 0 ;;
+              missing|pending) sleep 15 ;;
+              *) exit 1 ;;
+            esac
+          done
+      - name: Verify the published GitHub release before an npm retry
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          body=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" --jq 'select(.draft == false) | .body')
+          if [[ "$body" != *"<!-- $GITHUB_REPOSITORY release builder $GITHUB_REF_NAME $GITHUB_SHA "* ]]; then
+            echo "::error::No published GitHub release matches $GITHUB_REF_NAME at $GITHUB_SHA"
+            exit 1
+          fi
+
   # ===== PUBLISH THE RELEASE =====
   publish:
     if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: [source_checks, build]
+    needs: [source_checks, build, main_checks]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -92,10 +126,11 @@ jobs:
   # ===== PUBLISH THE NPM PACKAGE =====
   publish_npm:
     if: >-
-      github.ref_type == 'tag' && !cancelled() && needs.build.result == 'success' &&
+      github.ref_type == 'tag' && !cancelled() && needs.source_checks.result == 'success' &&
+      needs.build.result == 'success' && needs.main_checks.result == 'success' &&
       ((github.event_name == 'push' && needs.publish.result == 'success') ||
-       github.event_name == 'workflow_dispatch')
-    needs: [build, publish]
+       (github.event_name == 'workflow_dispatch' && needs.publish.result == 'skipped'))
+    needs: [source_checks, build, main_checks, publish]
     runs-on: ubuntu-24.04
     environment: npm
     permissions:
