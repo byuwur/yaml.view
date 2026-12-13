@@ -41,7 +41,7 @@
     <!-- <meta name="twitter:image" content="https://byuwur.github.io/yaml.view/prev.jpg" /> -->
     <meta name="twitter:image" content="https://yaml.byuwur.co/prev.jpg" />
     <meta name="twitter:image:alt" content="YAML.view playground showing YAML source and its expandable tree." />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/code.view@v2.5/code.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@byuwur/code.view@latest/code.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/shards.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/_fonts.min.css" />
@@ -49,7 +49,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/pickr.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/fontawesome.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/animate.min.css" />
-    <script src="https://cdn.jsdelivr.net/gh/byuwur/code.view@v2.5/code.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@byuwur/code.view@latest/code.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/js/pickr.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/js/popper.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/js/bootstrap.min.js" defer></script>
@@ -534,36 +534,39 @@
               Solid
             </label>
             <input class="btn-check" type="radio" name="starter" id="starter-preact" value="preact" data-file="src/app.jsx" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-preact"
-              ><img src="https://cdn.jsdelivr.net/gh/preactjs/preact-www@f934b07c6929c03bc72701a9c141afdacfed481e/src/assets/app-icon.png" width="16" height="16" alt="" loading="lazy" /> Preact</label
-            >
+            <label class="btn btn-sm btn-outline-secondary" for="starter-preact">
+              <img src="https://cdn.jsdelivr.net/gh/preactjs/preact-www@latest/src/assets/app-icon.png" width="16" height="16" alt="" loading="lazy" />
+              Preact
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-next" value="next" data-file="app/page.jsx" aria-controls="integration-code" />
             <label class="btn btn-sm btn-outline-secondary" for="starter-next">
               <img src="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_dark_background.png" width="16" height="16" alt="" loading="lazy" />
               Next.js
             </label>
             <input class="btn-check" type="radio" name="starter" id="starter-nuxt" value="vue" data-file="app/app.vue" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-nuxt"
-              ><img src="https://cdn.jsdelivr.net/gh/nuxt/nuxt.com@1f83e35d457732b156cc3be1a6f0c726c1496220/public/icon.png" width="16" height="16" alt="" loading="lazy" /> Nuxt</label
-            >
+            <label class="btn btn-sm btn-outline-secondary" for="starter-nuxt">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nuxtjs/nuxtjs-original.svg" width="16" height="16" alt="" loading="lazy" />
+              Nuxt
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-sveltekit" value="svelte" data-file="src/routes/+page.svelte" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-sveltekit"
-              ><img src="https://cdn.jsdelivr.net/gh/sveltejs/svelte.dev@7fb7bc77f670eab419ca992eccc2b8d7b01138f6/apps/svelte.dev/static/favicon.png" width="16" height="16" alt="" loading="lazy" /> SvelteKit</label
-            >
+            <label class="btn btn-sm btn-outline-secondary" for="starter-sveltekit">
+              <img src="https://cdn.jsdelivr.net/gh/sveltejs/svelte.dev@latest/apps/svelte.dev/static/favicon.png" width="16" height="16" alt="" loading="lazy" />
+              SvelteKit
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-astro" value="astro" data-file="src/pages/index.astro" aria-controls="integration-code" />
             <label class="btn btn-sm btn-outline-secondary" for="starter-astro">
               <img src="https://github.com/withastro.png?size=48" width="16" height="16" alt="" loading="lazy" />
               Astro
             </label>
             <input class="btn-check" type="radio" name="starter" id="starter-element" value="element" data-file="src/main.js" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-element"
-              ><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="16" height="16" alt="" loading="lazy" /> Web Components</label
-            >
+            <label class="btn btn-sm btn-outline-secondary" for="starter-element">
+              <img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@latest/logo/logo_48x48.png" width="16" height="16" alt="" loading="lazy" />
+              Web Components
+            </label>
           </fieldset>
         </div>
         <div class="col-lg-3">
           <p class="text-body-secondary">Copy or download this YAML starter with default settings.</p>
-          <p id="html-help" class="text-body-secondary small">CDN starters require internet access. Local starters need the viewer files beside the HTML.</p>
           <div class="mb-3">
             <h3 class="h6 mb-2"><a id="latest-release" class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view/releases/latest" target="_blank" rel="noopener">Latest Release</a></h3>
             <div class="d-flex flex-wrap gap-2">
@@ -577,7 +580,6 @@
               </a>
             </div>
           </div>
-          <p id="install-note" class="text-body-secondary small mb-2">CDN follows the latest release; updates may take time to reach caches.</p>
           <div class="d-flex flex-column align-items-start gap-2">
             <a class="small link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view#readme" target="_blank" rel="noopener">
               Read the full API
@@ -593,6 +595,8 @@
               .
             </p>
           </div>
+          <p id="html-help" class="text-body-secondary small mt-3 mb-1">CDN starters require internet access. Local starters need the viewer files beside the HTML.</p>
+          <p id="install-note" class="text-body-secondary small mb-0">CDN updates may take time to reach caches.</p>
         </div>
         <div class="col-lg-9">
           <template id="starter-sources">
@@ -718,7 +722,8 @@ import "@byuwur/yaml.view/style.css";
                 <button class="btn btn-outline-secondary fw-semibold" type="button" data-install="local" aria-pressed="false">Local files</button>
               </div>
               <div id="npm-starter" hidden>
-                <span class="font-monospace text-body-secondary user-select-none me-3" aria-hidden="true">&gt;</span><code class="p-0">npm install @byuwur/yaml.view</code>
+                <span class="font-monospace text-body-secondary user-select-none me-3" aria-hidden="true">&gt;</span>
+                <code class="p-0">npm install @byuwur/yaml.view@latest</code>
                 <div id="starter-filename" class="small text-body-secondary"></div>
               </div>
               <div class="d-flex flex-wrap gap-2">
@@ -732,7 +737,7 @@ import "@byuwur/yaml.view/style.css";
                 </button>
               </div>
             </div>
-            <div id="integration-code" class="integration-code m-0 font-monospace d-block w-100 px-4 py-3 overflow-auto" data-theme="dark" tabindex="0" role="region" aria-label="Starter code"></div>
+            <div id="integration-code" class="integration-code dark m-0 font-monospace d-block w-100 px-4 py-3 overflow-auto" data-theme="monokai" tabindex="0" role="region" aria-label="Starter code"></div>
             <p id="export-status" class="small text-body-secondary mx-4 my-0" role="status" aria-live="polite"></p>
           </div>
         </div>
@@ -839,6 +844,9 @@ import "@byuwur/yaml.view/style.css";
         --accent: #dbd;
         --accent-text: var(--accent);
         --accent-ink: #222;
+        --bs-code-color: var(--accent-text);
+        --bs-link-color: var(--accent-text);
+        --bs-link-hover-color: var(--accent-text);
         --bs-body-font-family: Archivo, var(--bs-font-sans-serif);
         --bs-border-radius: 0;
         --bs-border-radius-sm: 0;
@@ -995,7 +1003,8 @@ import "@byuwur/yaml.view/style.css";
       .form-select:focus,
       .form-control:focus {
         border-color: var(--accent-text);
-        box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--accent-text) 20%, #0000);
+        box-shadow: none;
+        outline: 0.125rem solid var(--accent-text);
       }
       /* ===== PLAYGROUND PANELS ===== */
       .mobile-tabs.nav.nav-pills {
@@ -1056,8 +1065,7 @@ import "@byuwur/yaml.view/style.css";
         outline-offset: -0.125rem;
       }
       .integration-code {
-        --by-view-document-bg: #0000;
-        --by-view-container-bg: #0000;
+        color-scheme: dark;
         border: 0;
         border-radius: 0;
         height: 30.75rem;
@@ -1437,7 +1445,6 @@ import "@byuwur/yaml.view/style.css";
           siteTheme.querySelector("i").className = light ? "fa-solid fa-moon me-1" : "fa-solid fa-sun me-1";
           siteTheme.setAttribute("aria-label", light ? "Switch website to dark theme" : "Switch website to light theme");
           document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--bs-body-bg").trim();
-          document.getElementById("integration-code").dataset.theme = theme;
         });
         // ===== INTEGRATION =====
         const jsString = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
@@ -1461,7 +1468,6 @@ import "@byuwur/yaml.view/style.css";
           if (typeof window.byCODEviewer === "function") {
             byCODEviewer(integrationCode, source, {
               language,
-              theme: document.documentElement.dataset.bsTheme,
               fontSize: 1,
               toolbar: false,
               displayContainer: false
@@ -1484,6 +1490,7 @@ import "@byuwur/yaml.view/style.css";
           copy.querySelector("span").textContent = "Copy code";
           copy.removeAttribute("title");
           document.getElementById("html-help").hidden = !isHTML;
+          document.getElementById("install-note").classList.toggle("mt-3", !isHTML && choice.value === "preact");
           if (!isHTML) {
             const example = document.getElementById("starter-sources").content.getElementById("example-" + choice.value);
             renderIntegration(example.value, example.dataset.language);
@@ -1491,7 +1498,7 @@ import "@byuwur/yaml.view/style.css";
             return;
           }
           const cdn = mode === "cdn";
-          const base = cdn ? "https://cdn.jsdelivr.net/gh/byuwur/yaml.view@latest/" : "";
+          const base = cdn ? "https://cdn.jsdelivr.net/npm/@byuwur/yaml.view@latest/" : "";
           const min = cdn ? ".min" : "";
           // prettier-ignore
           renderIntegration(/* HTML */ `<!doctype html>
@@ -1516,7 +1523,7 @@ import "@byuwur/yaml.view/style.css";
     ${endScript}`}
   </body>
 </html>`);
-          document.getElementById("install-note").textContent = cdn ? "CDN follows the latest release; updates may take time to reach caches." : "Place the HTML beside yaml.js and yaml.css.";
+          document.getElementById("install-note").textContent = cdn ? "CDN updates may take time to reach caches." : "Place the HTML beside yaml.js and yaml.css.";
           installButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.install === mode)));
         }
         installButtons.forEach((button) => button.addEventListener("click", () => updateIntegration(button.dataset.install)));

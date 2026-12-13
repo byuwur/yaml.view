@@ -48,7 +48,7 @@ test("YAML playground loads, updates, and copies a starter", { timeout: 30000 },
   };
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    const remote = url.origin === "https://cdn.jsdelivr.net" && url.pathname.match(/^\/gh\/byuwur\/([^@/]+)@[^/]+\/(.+)$/);
+    const remote = url.origin === "https://cdn.jsdelivr.net" && url.pathname.match(/^\/(?:gh\/byuwur|npm\/@byuwur)\/([^@/]+)@[^/]+\/(.+)$/);
     const directory = url.origin === "https://playground.test" ? root : remote && projects[remote[1]];
     if (!directory) return route.abort();
     const file = remote ? remote[2] : url.pathname.slice(1) || "index.html";
@@ -223,4 +223,14 @@ test("YAML playground loads, updates, and copies a starter", { timeout: 30000 },
   await choices.locator('label[for="starter-html"]').click();
   assert.equal(await page.locator("#html-assets").isVisible(), true);
   assert.deepEqual(errors, [], "No uncaught playground errors");
+  assert.equal(await page.locator('link[href$="/code.view@latest/code.min.css"]').count(), 1);
+  assert.equal(await page.locator('script[src$="/code.view@latest/code.min.js"]').count(), 1);
+  await page.locator("#site-theme").click();
+  assert.ok(await page.locator('#integration-code.dark[data-theme="monokai"] .byCODEtext').first().isVisible());
+  const note = page.locator("#install-note");
+  assert.ok(await note.evaluate((el) => el === el.parentElement.lastElementChild));
+  await page.locator('label[for="starter-preact"]').click();
+  assert.match(await note.innerText(), /preact\/compat/);
+  await page.locator('label[for="starter-html"]').click();
+  assert.doesNotMatch(await note.innerText(), /preact/i);
 });
