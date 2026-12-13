@@ -1,7 +1,20 @@
 {
   "name": "@byuwur/yaml.view",
   "version": "2.7.0",
-  "description": "Easily integrable YAML Viewer component.",
+  "description": "Explore YAML mappings, sequences, anchors and aliases in a tree.",
+  "keywords": [
+    "yaml-viewer",
+    "yaml",
+    "yaml-tree",
+    "yaml-anchors",
+    "yaml-aliases",
+    "javascript",
+    "web-components",
+    "withastro",
+    "ui"
+  ],
+  "homepage": "https://yaml.byuwur.co/",
+  "bugs": "https://github.com/byuwur/yaml.view/issues",
   "license": "MIT",
   "author": "Andres Trujillo [Mateus] byUwUr",
   "repository": "git+https://github.com/byuwur/yaml.view.git",

@@ -7,7 +7,9 @@
   Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
 -->
 
-Explore mappings, sequences, scalar values, and aliases as a collapsible tree. Complex keys and shared or cyclic aliases keep their meaning.
+Explore YAML mappings, sequences, anchors and aliases in a tree.
+
+[Live playground](https://yaml.byuwur.co/) · [HTML quick start](#quick-start) · [npm and frameworks](#npm-and-frameworks)
 
 ![YAML.view preview](prev.jpg)
 
@@ -32,7 +34,8 @@ Explore mappings, sequences, scalar values, and aliases as a collapsible tree. C
 <div id="viewer" data-theme="light"></div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    byYAMLviewer(document.getElementById("viewer"), "name: Andres\nactive: true\nroles: [developer, maintainer]");
+    const yaml = "defaults: &defaults\n  roles: [developer, maintainer]\nuser: *defaults";
+    byYAMLviewer(document.getElementById("viewer"), yaml);
   });
 </script>
 ```
