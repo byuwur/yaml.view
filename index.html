@@ -68,7 +68,10 @@
     <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 z-3 bg-body-tertiary link-body-emphasis" href="#playground">Skip to playground</a>
     <header class="border-bottom">
       <nav class="navbar navbar-expand-md site-width container-fluid" aria-label="Main navigation">
-        <a class="navbar-brand fs-6 fw-semibold" href="#"><span class="brand-mark d-inline-flex align-items-center justify-content-center me-2 font-monospace fs-6 fw-bold" aria-hidden="true">yml</span>YAML.view</a>
+        <a class="navbar-brand fs-6 fw-semibold" href="#">
+          <span class="brand-mark d-inline-flex align-items-center justify-content-center me-2 font-monospace fs-6 fw-bold" aria-hidden="true">yml</span>
+          YAML.view
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -76,9 +79,18 @@
           <div class="navbar-nav ms-auto align-items-md-center gap-md-2">
             <a class="nav-link" href="#playground">Playground</a>
             <a class="nav-link" href="#get-started">Get started</a>
-            <a class="nav-link" href="https://github.com/byuwur/yaml.view#readme">Docs <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></a>
-            <a class="btn px-3 btn-outline-secondary fw-semibold" href="https://github.com/byuwur/yaml.view"><i class="fa-brands fa-github me-1" aria-hidden="true"></i> GitHub</a>
-            <button id="site-theme" class="btn px-3 btn-outline-secondary fw-semibold" type="button" aria-label="Switch website to light theme"><i class="fa-solid fa-sun me-1" aria-hidden="true"></i> <span>Light</span></button>
+            <a class="nav-link" href="https://github.com/byuwur/yaml.view#readme">
+              Docs
+              <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
+            </a>
+            <a class="btn px-3 btn-outline-secondary fw-semibold" href="https://github.com/byuwur/yaml.view">
+              <i class="fa-brands fa-github me-1" aria-hidden="true"></i>
+              GitHub
+            </a>
+            <button id="site-theme" class="btn px-3 btn-outline-secondary fw-semibold" type="button" aria-label="Switch website to light theme">
+              <i class="fa-solid fa-sun me-1" aria-hidden="true"></i>
+              <span>Light</span>
+            </button>
           </div>
         </div>
       </nav>
@@ -94,29 +106,41 @@
           <div class="playground-toolbar bg-body-tertiary px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
             <h2 id="playground-title" class="h6 m-0 fw-semibold">Playground</h2>
             <div class="d-flex flex-wrap align-items-end gap-3">
-              <button id="open-file" class="btn btn-outline-secondary fw-semibold" type="button"><i class="fa-solid fa-folder-open me-1" aria-hidden="true"></i> Upload your file</button>
+              <button id="open-file" class="btn btn-outline-secondary fw-semibold" type="button">
+                <i class="fa-solid fa-folder-open me-1" aria-hidden="true"></i>
+                Upload your file
+              </button>
               <input id="local-file" type="file" hidden="" />
             </div>
           </div>
           <div id="source-error" class="alert alert-danger small m-0" role="alert" hidden=""></div>
           <div class="discovery border-bottom px-3 py-2 d-flex flex-wrap align-items-center gap-1" aria-label="YAML examples">
-            <span class="small font-monospace text-body-secondary me-2">Try it!</span><button type="button" class="feature-chip btn btn-sm font-monospace" data-example="anchors" aria-pressed="false">Anchors &amp; aliases</button
-            ><button type="button" class="feature-chip btn btn-sm font-monospace" data-example="types" aria-pressed="false">Types &amp; sequences</button
-            ><button type="button" class="feature-chip btn btn-sm font-monospace" data-example="documents" aria-pressed="false">Multiple documents</button>
+            <span class="small font-monospace text-body-secondary me-2">Try it!</span>
+            <button type="button" class="feature-chip btn btn-sm font-monospace" data-example="anchors" aria-pressed="false">Anchors &amp; aliases</button>
+            <button type="button" class="feature-chip btn btn-sm font-monospace" data-example="types" aria-pressed="false">Types &amp; sequences</button>
+            <button type="button" class="feature-chip btn btn-sm font-monospace" data-example="documents" aria-pressed="false">Multiple documents</button>
           </div>
           <div class="mobile-tabs nav nav-pills d-md-none border-bottom p-2 gap-2 nav-justified bg-body-tertiary small" role="tablist" aria-label="Playground panels">
             <button id="config-tab" class="nav-link" data-bs-toggle="tab" data-bs-target="#config-panel" type="button" role="tab" aria-controls="config-panel" aria-selected="false">
-              <i class="fa-solid fa-sliders me-1" aria-hidden="true"></i> Configure</button
-            ><button id="source-tab" class="nav-link" data-bs-toggle="tab" data-bs-target="#source-panel" type="button" role="tab" aria-controls="source-panel" aria-selected="false">
-              <i class="fa-solid fa-code me-1" aria-hidden="true"></i> Source</button
-            ><button id="preview-tab" class="nav-link active" data-bs-toggle="tab" data-bs-target="#preview-panel" type="button" role="tab" aria-controls="preview-panel" aria-selected="true">
-              <i class="fa-solid fa-eye me-1" aria-hidden="true"></i> Preview
+              <i class="fa-solid fa-sliders me-1" aria-hidden="true"></i>
+              Configure
+            </button>
+            <button id="source-tab" class="nav-link" data-bs-toggle="tab" data-bs-target="#source-panel" type="button" role="tab" aria-controls="source-panel" aria-selected="false">
+              <i class="fa-solid fa-code me-1" aria-hidden="true"></i>
+              Source
+            </button>
+            <button id="preview-tab" class="nav-link active" data-bs-toggle="tab" data-bs-target="#preview-panel" type="button" role="tab" aria-controls="preview-panel" aria-selected="true">
+              <i class="fa-solid fa-eye me-1" aria-hidden="true"></i>
+              Preview
             </button>
           </div>
           <div class="tab-content row g-0">
             <section id="config-panel" class="tab-pane panel d-md-flex flex-column config-panel col-12 col-xl-3" aria-labelledby="config-heading">
               <div class="panel-heading border-bottom px-3 px-xxl-4 py-3 d-flex align-items-center">
-                <h3 id="config-heading" class="h6 m-0 fw-semibold"><span class="small font-monospace text-body-secondary me-2">01</span> Configure</h3>
+                <h3 id="config-heading" class="h6 m-0 fw-semibold">
+                  <span class="small font-monospace text-body-secondary me-2">01</span>
+                  Configure
+                </h3>
               </div>
               <div class="border-bottom">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2">
@@ -125,8 +149,14 @@
                     <button class="btn btn-sm btn-outline-secondary fw-semibold" type="button" data-options-view="json" aria-controls="options-json-panel" aria-pressed="false">JSON</button>
                   </div>
                   <div class="d-flex flex-wrap justify-content-end gap-2 ms-auto">
-                    <button class="btn btn-sm copy-button btn-outline-secondary fw-semibold" id="copy-options" type="button" hidden=""><i class="fa-solid fa-copy me-1" aria-hidden="true"></i> <span aria-live="polite">Copy</span></button>
-                    <button class="btn btn-sm btn-outline-secondary fw-semibold" id="reset-settings" type="button"><i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i> Reset</button>
+                    <button class="btn btn-sm copy-button btn-outline-secondary fw-semibold" id="copy-options" type="button" hidden="">
+                      <i class="fa-solid fa-copy me-1" aria-hidden="true"></i>
+                      <span aria-live="polite">Copy</span>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary fw-semibold" id="reset-settings" type="button">
+                      <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>
+                      Reset
+                    </button>
                   </div>
                 </div>
               </div>
@@ -142,9 +172,15 @@
                           <legend class="fs-6 mb-2 form-label">Document theme</legend>
                           <div class="btn-group w-100" role="group" aria-label="Document theme">
                             <input class="btn-check" type="radio" id="preview-light" name="previewTheme" value="light" checked="" />
-                            <label class="btn flex-fill btn-outline-secondary fw-semibold" for="preview-light"><span class="me-1" aria-hidden="true">&#x2600;&#xFE0E;</span>Light</label>
+                            <label class="btn flex-fill btn-outline-secondary fw-semibold" for="preview-light">
+                              <span class="me-1" aria-hidden="true">&#x2600;&#xFE0E;</span>
+                              Light
+                            </label>
                             <input class="btn-check" type="radio" id="preview-dark" name="previewTheme" value="dark" />
-                            <label class="btn flex-fill btn-outline-secondary fw-semibold" for="preview-dark"><span class="me-1" aria-hidden="true">&#x263E;&#xFE0E;</span>Dark</label>
+                            <label class="btn flex-fill btn-outline-secondary fw-semibold" for="preview-dark">
+                              <span class="me-1" aria-hidden="true">&#x263E;&#xFE0E;</span>
+                              Dark
+                            </label>
                           </div>
                           <p class="mt-2 mb-0 form-text">Every palette includes Light and Dark.</p>
                         </fieldset>
@@ -212,15 +248,17 @@
                         </select>
                         <details class="preview-appearance mt-3">
                           <summary class="form-label">Typography &amp; colors</summary>
-                          <label class="d-block form-label" for="preview-font">Document font</label
-                          ><select id="preview-font" class="form-select mb-2">
+                          <label class="d-block form-label" for="preview-font">Document font</label>
+                          <select id="preview-font" class="form-select mb-2">
                             <option value="">Viewer default</option>
                             <option value="ui-monospace, monospace">Monospace</option>
                             <option value="system-ui, sans-serif">System sans</option>
                             <option value="Georgia, serif">Serif</option>
                           </select>
-                          <label class="d-block form-label" for="preview-size">Text size (rem)</label><input id="preview-size" class="form-control mb-2" type="number" min="0.5" max="3" step="0.125" placeholder="Viewer default" />
-                          <label class="d-block form-label" for="preview-leading">Line height</label><input id="preview-leading" class="form-control mb-2" type="number" min="1" max="3" step="0.1" placeholder="Viewer default" />
+                          <label class="d-block form-label" for="preview-size">Text size (rem)</label>
+                          <input id="preview-size" class="form-control mb-2" type="number" min="0.5" max="3" step="0.125" placeholder="Viewer default" />
+                          <label class="d-block form-label" for="preview-leading">Line height</label>
+                          <input id="preview-leading" class="form-control mb-2" type="number" min="1" max="3" step="0.1" placeholder="Viewer default" />
                           <fieldset id="preview-controls-font" class="mb-3">
                             <legend class="small mb-2 form-label">Controls font</legend>
                             <div class="btn-group w-100" role="group" aria-label="Controls font">
@@ -244,10 +282,13 @@
                               <i class="fa-solid fa-palette" aria-hidden="true"></i>
                             </button>
                           </div>
-                          <label class="d-block form-label" for="preview-ink">Text color</label
-                          ><input id="preview-ink" class="form-control mb-2" type="text" placeholder="Theme default" pattern="#[0-9a-fA-F]{6}" title="Six-digit hex color, for example #eeeeee" maxlength="7" />
+                          <label class="d-block form-label" for="preview-ink">Text color</label>
+                          <input id="preview-ink" class="form-control mb-2" type="text" placeholder="Theme default" pattern="#[0-9a-fA-F]{6}" title="Six-digit hex color, for example #eeeeee" maxlength="7" />
                           <p class="form-text">Blank fields use viewer or theme defaults.</p>
-                          <button id="copy-appearance" class="btn btn-sm btn-outline-secondary fw-semibold" type="button"><i class="fa-solid fa-copy me-1" aria-hidden="true"></i> Copy CSS</button>
+                          <button id="copy-appearance" class="btn btn-sm btn-outline-secondary fw-semibold" type="button">
+                            <i class="fa-solid fa-copy me-1" aria-hidden="true"></i>
+                            Copy CSS
+                          </button>
                           <p id="appearance-status" class="mt-2 form-text" role="status"></p>
                           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
                             <label class="form-label mb-0" for="custom-theme-css">Custom theme CSS</label>
@@ -267,65 +308,44 @@
                     <div id="viewer-settings" class="accordion-collapse collapse show">
                       <div class="accordion-body" id="viewer-options">
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="toolbar" name="toolbar" type="checkbox" role="switch" checked="" /><label class="form-check-label flex-grow-1 py-2" for="toolbar"
-                            >Viewer header</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="toolbar" name="toolbar" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="toolbar">Viewer header</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="credits" name="credits" type="checkbox" role="switch" checked="" /><label class="form-check-label flex-grow-1 py-2" for="credits"
-                            >Credits</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="credits" name="credits" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="credits">Credits</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="themeToggle" name="themeToggle" type="checkbox" role="switch" checked="" /><label
-                            class="form-check-label flex-grow-1 py-2"
-                            for="themeToggle"
-                            >Theme switch</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="themeToggle" name="themeToggle" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="themeToggle">Theme switch</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="fontSizeControls" name="fontSizeControls" type="checkbox" role="switch" checked="" /><label
-                            class="form-check-label flex-grow-1 py-2"
-                            for="fontSizeControls"
-                            >Text size controls</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="fontSizeControls" name="fontSizeControls" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="fontSizeControls">Text size controls</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="copyButton" name="copyButton" type="checkbox" role="switch" checked="" /><label
-                            class="form-check-label flex-grow-1 py-2"
-                            for="copyButton"
-                            >Copy button</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="copyButton" name="copyButton" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="copyButton">Copy button</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="controlsCompact" name="controlsCompact" type="checkbox" role="switch" checked="" /><label
-                            class="form-check-label flex-grow-1 py-2"
-                            for="controlsCompact"
-                            >Compact controls</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="controlsCompact" name="controlsCompact" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="controlsCompact">Compact controls</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="animations" name="animations" type="checkbox" role="switch" checked="" /><label
-                            class="form-check-label flex-grow-1 py-2"
-                            for="animations"
-                            >Animations</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="animations" name="animations" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="animations">Animations</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
                           <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="appearAnimation" name="appearAnimation" type="checkbox" role="switch" />
                           <label class="form-check-label flex-grow-1 py-2" for="appearAnimation">Appearing animation</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="displayContainer" name="displayContainer" type="checkbox" role="switch" checked="" /><label
-                            class="form-check-label flex-grow-1 py-2"
-                            for="displayContainer"
-                            >Display container</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="displayContainer" name="displayContainer" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="displayContainer">Display container</label>
                         </div>
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="statusBar" name="statusBar" type="checkbox" role="switch" checked="" /><label class="form-check-label flex-grow-1 py-2" for="statusBar"
-                            >Status information</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="statusBar" name="statusBar" type="checkbox" role="switch" checked="" />
+                          <label class="form-check-label flex-grow-1 py-2" for="statusBar">Status information</label>
                         </div>
                         <div class="row g-2 mt-3 align-items-end">
                           <fieldset class="col-8" id="controlsSize">
@@ -347,13 +367,13 @@
                             <legend class="small mb-2 form-label text-nowrap">Position</legend>
                             <div class="btn-group w-100" role="group" aria-label="Controls position">
                               <input class="btn-check" id="controlsPosition-top" name="controlsPosition" type="radio" value="top" aria-label="Top controls" checked="" />
-                              <label class="btn btn-sm flex-fill btn-outline-secondary fw-semibold" for="controlsPosition-top" title="Top" data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                ><i class="fa-solid fa-arrow-up" aria-hidden="true"></i
-                              ></label>
+                              <label class="btn btn-sm flex-fill btn-outline-secondary fw-semibold" for="controlsPosition-top" title="Top" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                              </label>
                               <input class="btn-check" id="controlsPosition-bottom" name="controlsPosition" type="radio" value="bottom" aria-label="Bottom controls" />
-                              <label class="btn btn-sm flex-fill btn-outline-secondary fw-semibold" for="controlsPosition-bottom" title="Bottom" data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                ><i class="fa-solid fa-arrow-down" aria-hidden="true"></i
-                              ></label>
+                              <label class="btn btn-sm flex-fill btn-outline-secondary fw-semibold" for="controlsPosition-bottom" title="Bottom" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                              </label>
                             </div>
                           </fieldset>
                         </div>
@@ -367,26 +387,26 @@
                     <div id="render-settings" class="accordion-collapse collapse show">
                       <div class="accordion-body">
                         <div class="form-switch d-flex align-items-center gap-3 ps-0 m-0">
-                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="expandCollapse" name="expandCollapse" type="checkbox" role="switch" /><label
-                            class="form-check-label flex-grow-1 py-2"
-                            for="expandCollapse"
-                            >Expand / collapse all</label
-                          >
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" id="expandCollapse" name="expandCollapse" type="checkbox" role="switch" />
+                          <label class="form-check-label flex-grow-1 py-2" for="expandCollapse">Expand / collapse all</label>
                         </div>
                         <label class="form-check form-switch d-flex align-items-center gap-3 ps-0 m-0">
                           <span class="form-check-label flex-grow-1 py-2">Disclosure controls</span>
                           <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" type="checkbox" name="collapsible" id="collapsible" role="switch" checked="" />
                         </label>
-                        <label class="form-check form-switch d-flex align-items-center gap-3 ps-0 m-0"
-                          ><span class="form-check-label flex-grow-1 py-2">Collapsed</span
-                          ><input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" type="checkbox" name="collapsed" id="collapsed" aria-describedby="collapsed-help" role="switch"
-                        /></label>
+                        <label class="form-check form-switch d-flex align-items-center gap-3 ps-0 m-0">
+                          <span class="form-check-label flex-grow-1 py-2">Collapsed</span>
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" type="checkbox" name="collapsed" id="collapsed" aria-describedby="collapsed-help" role="switch" />
+                        </label>
                         <p class="form-text" id="collapsed-help">Start with collection nodes closed.</p>
-                        <label class="form-check form-switch d-flex align-items-center gap-3 ps-0 m-0"
-                          ><span class="form-check-label flex-grow-1 py-2">Search</span><input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" type="checkbox" name="search" id="search" role="switch" /></label
-                        ><label class="form-check form-switch d-flex align-items-center gap-3 ps-0 m-0"
-                          ><span class="form-check-label flex-grow-1 py-2">Copy values</span><input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" type="checkbox" name="copyValues" id="copyValues" role="switch"
-                        /></label>
+                        <label class="form-check form-switch d-flex align-items-center gap-3 ps-0 m-0">
+                          <span class="form-check-label flex-grow-1 py-2">Search</span>
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" type="checkbox" name="search" id="search" role="switch" />
+                        </label>
+                        <label class="form-check form-switch d-flex align-items-center gap-3 ps-0 m-0">
+                          <span class="form-check-label flex-grow-1 py-2">Copy values</span>
+                          <input class="form-check-input order-2 float-none flex-shrink-0 ms-0 my-0" type="checkbox" name="copyValues" id="copyValues" role="switch" />
+                        </label>
                       </div>
                     </div>
                   </div>
@@ -404,13 +424,23 @@
             </section>
             <section id="source-panel" class="tab-pane panel d-md-flex flex-column source-panel col-12 col-md-6 col-xl-4" aria-labelledby="source-heading">
               <div class="panel-heading border-bottom px-3 px-xxl-4 py-3 d-flex align-items-center justify-content-between gap-2 flex-wrap flex-md-nowrap">
-                <h3 id="source-heading" class="h6 m-0 fw-semibold"><span class="small font-monospace text-body-secondary me-2">02</span> <label for="source">YAML source</label></h3>
+                <h3 id="source-heading" class="h6 m-0 fw-semibold">
+                  <span class="small font-monospace text-body-secondary me-2">02</span>
+                  <label for="source">YAML source</label>
+                </h3>
                 <div class="d-flex gap-1 flex-shrink-0">
                   <button id="render" class="btn btn-sm text-nowrap btn-outline-secondary fw-semibold" type="button" aria-label="Render source" title="Render source">
-                    <i class="fa-solid fa-play me-1" aria-hidden="true"></i><span class="d-none d-xxl-inline">Render</span>
+                    <i class="fa-solid fa-play me-1" aria-hidden="true"></i>
+                    <span class="d-none d-xxl-inline">Render</span>
                   </button>
-                  <button id="restore-source" class="btn btn-sm text-nowrap btn-outline-secondary fw-semibold" type="button"><i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i> Restore</button
-                  ><button id="copy-source" class="btn btn-sm text-nowrap btn-outline-secondary fw-semibold copy-button" type="button"><i class="fa-solid fa-copy me-1" aria-hidden="true"></i> <span aria-live="polite">Copy</span></button>
+                  <button id="restore-source" class="btn btn-sm text-nowrap btn-outline-secondary fw-semibold" type="button">
+                    <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>
+                    Restore
+                  </button>
+                  <button id="copy-source" class="btn btn-sm text-nowrap btn-outline-secondary fw-semibold copy-button" type="button">
+                    <i class="fa-solid fa-copy me-1" aria-hidden="true"></i>
+                    <span aria-live="polite">Copy</span>
+                  </button>
                 </div>
               </div>
               <div class="panel-body d-flex flex-column overflow-hidden flex-grow-1">
@@ -427,7 +457,10 @@
             </section>
             <section id="preview-panel" class="tab-pane active panel d-md-flex flex-column preview-panel col-12 col-md-6 col-xl-5" aria-labelledby="preview-heading">
               <div class="panel-heading border-bottom px-3 px-xxl-4 py-3 d-flex align-items-center justify-content-between gap-2">
-                <h3 id="preview-heading" class="h6 m-0 fw-semibold"><span class="small font-monospace text-body-secondary me-2">03</span> Live preview</h3>
+                <h3 id="preview-heading" class="h6 m-0 fw-semibold">
+                  <span class="small font-monospace text-body-secondary me-2">03</span>
+                  Live preview
+                </h3>
 
                 <div id="render-status" class="small font-monospace text-body-secondary" role="status">Loading viewer...</div>
               </div>
@@ -460,25 +493,49 @@
           <fieldset class="starter-list m-0">
             <legend class="visually-hidden">Starter framework</legend>
             <input class="btn-check" type="radio" name="starter" id="starter-html" value="html" data-file="yaml.view.html" aria-controls="integration-code" checked />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-html"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-html">
+              <i class="fa-brands fa-html5" aria-hidden="true"></i>
+              HTML
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-vanilla" value="vanilla" data-file="src/main.js" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-vanilla"><i class="fa-brands fa-js" aria-hidden="true"></i> Vanilla JS</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-vanilla">
+              <i class="fa-brands fa-js" aria-hidden="true"></i>
+              Vanilla JS
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-react" value="react" data-file="src/App.jsx" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-react"><i class="fa-brands fa-react" aria-hidden="true"></i> React</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-react">
+              <i class="fa-brands fa-react" aria-hidden="true"></i>
+              React
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-angular" value="angular" data-file="src/main.ts" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-angular"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-angular">
+              <i class="fa-brands fa-angular" aria-hidden="true"></i>
+              Angular
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-vue" value="vue" data-file="src/App.vue" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-vue"><i class="fa-brands fa-vuejs" aria-hidden="true"></i> Vue</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-vue">
+              <i class="fa-brands fa-vuejs" aria-hidden="true"></i>
+              Vue
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-svelte" value="svelte" data-file="src/App.svelte" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-svelte"><i class="fa-brands fa-svelte" aria-hidden="true"></i> Svelte</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-svelte">
+              <i class="fa-brands fa-svelte" aria-hidden="true"></i>
+              Svelte
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-solid" value="solid" data-file="src/App.jsx" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-solid"><img src="https://github.com/solidjs.png?size=48" width="16" height="16" alt="" loading="lazy" /> Solid</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-solid">
+              <img src="https://github.com/solidjs.png?size=48" width="16" height="16" alt="" loading="lazy" />
+              Solid
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-preact" value="preact" data-file="src/app.jsx" aria-controls="integration-code" />
             <label class="btn btn-sm btn-outline-secondary" for="starter-preact"
               ><img src="https://cdn.jsdelivr.net/gh/preactjs/preact-www@f934b07c6929c03bc72701a9c141afdacfed481e/src/assets/app-icon.png" width="16" height="16" alt="" loading="lazy" /> Preact</label
             >
             <input class="btn-check" type="radio" name="starter" id="starter-next" value="next" data-file="app/page.jsx" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-next"><img src="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_dark_background.png" width="16" height="16" alt="" loading="lazy" /> Next.js</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-next">
+              <img src="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_dark_background.png" width="16" height="16" alt="" loading="lazy" />
+              Next.js
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-nuxt" value="vue" data-file="app/app.vue" aria-controls="integration-code" />
             <label class="btn btn-sm btn-outline-secondary" for="starter-nuxt"
               ><img src="https://cdn.jsdelivr.net/gh/nuxt/nuxt.com@1f83e35d457732b156cc3be1a6f0c726c1496220/public/icon.png" width="16" height="16" alt="" loading="lazy" /> Nuxt</label
@@ -488,7 +545,10 @@
               ><img src="https://cdn.jsdelivr.net/gh/sveltejs/svelte.dev@7fb7bc77f670eab419ca992eccc2b8d7b01138f6/apps/svelte.dev/static/favicon.png" width="16" height="16" alt="" loading="lazy" /> SvelteKit</label
             >
             <input class="btn-check" type="radio" name="starter" id="starter-astro" value="astro" data-file="src/pages/index.astro" aria-controls="integration-code" />
-            <label class="btn btn-sm btn-outline-secondary" for="starter-astro"><img src="https://github.com/withastro.png?size=48" width="16" height="16" alt="" loading="lazy" /> Astro</label>
+            <label class="btn btn-sm btn-outline-secondary" for="starter-astro">
+              <img src="https://github.com/withastro.png?size=48" width="16" height="16" alt="" loading="lazy" />
+              Astro
+            </label>
             <input class="btn-check" type="radio" name="starter" id="starter-element" value="element" data-file="src/main.js" aria-controls="integration-code" />
             <label class="btn btn-sm btn-outline-secondary" for="starter-element"
               ><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="16" height="16" alt="" loading="lazy" /> Web Components</label
@@ -501,23 +561,31 @@
           <div class="mb-3">
             <h3 class="h6 mb-2"><a id="latest-release" class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view/releases/latest" target="_blank" rel="noopener">Latest Release</a></h3>
             <div class="d-flex flex-wrap gap-2">
-              <a id="download-release" class="btn btn-sm btn-outline-secondary fw-semibold" href="https://github.com/byuwur/yaml.view/releases/latest/download/yaml.view.zip"
-                ><i class="fa-solid fa-file-zipper me-1" aria-hidden="true"></i> Download ZIP</a
-              >
-              <a id="download-minified" class="btn btn-sm btn-outline-secondary fw-semibold" href="https://github.com/byuwur/yaml.view/releases/latest/download/yaml.view.minified.zip"
-                ><i class="fa-solid fa-file-zipper me-1" aria-hidden="true"></i> Minified ZIP</a
-              >
+              <a id="download-release" class="btn btn-sm btn-outline-secondary fw-semibold" href="https://github.com/byuwur/yaml.view/releases/latest/download/yaml.view.zip">
+                <i class="fa-solid fa-file-zipper me-1" aria-hidden="true"></i>
+                Download ZIP
+              </a>
+              <a id="download-minified" class="btn btn-sm btn-outline-secondary fw-semibold" href="https://github.com/byuwur/yaml.view/releases/latest/download/yaml.view.minified.zip">
+                <i class="fa-solid fa-file-zipper me-1" aria-hidden="true"></i>
+                Minified ZIP
+              </a>
             </div>
           </div>
           <p id="install-note" class="text-body-secondary small mb-2">CDN follows the latest release; updates may take time to reach caches.</p>
           <div class="d-flex flex-column align-items-start gap-2">
-            <a class="small link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view#readme" target="_blank" rel="noopener"
-              >Read the full API <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i
-            ></a>
-            <a class="small link-body-emphasis link-offset-2" href="https://www.npmjs.com/package/@byuwur/yaml.view" target="_blank" rel="noopener"
-              >NPM @byuwur/yaml.view <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i
-            ></a>
-            <p class="text-body-secondary small mb-0">Playground powered by <a class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/spa.js" target="_blank" rel="noopener">SPA.js</a>.</p>
+            <a class="small link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view#readme" target="_blank" rel="noopener">
+              Read the full API
+              <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
+            </a>
+            <a class="small link-body-emphasis link-offset-2" href="https://www.npmjs.com/package/@byuwur/yaml.view" target="_blank" rel="noopener">
+              NPM @byuwur/yaml.view
+              <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
+            </a>
+            <p class="text-body-secondary small mb-0">
+              Playground powered by
+              <a class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/spa.js" target="_blank" rel="noopener">SPA.js</a>
+              .
+            </p>
           </div>
         </div>
         <div class="col-lg-9">
@@ -648,8 +716,14 @@ import "@byuwur/yaml.view/style.css";
                 <div id="starter-filename" class="small text-body-secondary"></div>
               </div>
               <div class="d-flex flex-wrap gap-2">
-                <button id="copy-html" class="btn btn-sm px-3 copy-button btn-outline-secondary fw-semibold" type="button"><i class="fa-solid fa-copy me-1" aria-hidden="true"></i> <span aria-live="polite">Copy code</span></button
-                ><button id="download-html" class="btn btn-accent btn-sm px-3 fw-semibold" type="button"><i class="fa-solid fa-download me-1" aria-hidden="true"></i> Download file</button>
+                <button id="copy-html" class="btn btn-sm px-3 copy-button btn-outline-secondary fw-semibold" type="button">
+                  <i class="fa-solid fa-copy me-1" aria-hidden="true"></i>
+                  <span aria-live="polite">Copy code</span>
+                </button>
+                <button id="download-html" class="btn btn-accent btn-sm px-3 fw-semibold" type="button">
+                  <i class="fa-solid fa-download me-1" aria-hidden="true"></i>
+                  Download file
+                </button>
               </div>
             </div>
             <div id="integration-code" class="integration-code m-0 font-monospace d-block w-100 px-4 py-3 overflow-auto" data-theme="dark" tabindex="0" role="region" aria-label="Starter code"></div>
@@ -711,18 +785,44 @@ import "@byuwur/yaml.view/style.css";
     <footer class="site-footer border-top py-4 small">
       <div class="site-width d-flex flex-wrap justify-content-between align-items-center gap-3 container-fluid">
         <p class="m-0">
-          © <span id="year-txt"></span>, Made with <i class="fa-solid fa-heart" role="img" aria-label="love"></i> by
+          ©
+          <span id="year-txt"></span>
+          , Made with
+          <i class="fa-solid fa-heart" role="img" aria-label="love"></i>
+          by
           <a class="link-body-emphasis link-offset-2" href="https://byuwur.co" target="_blank" rel="noopener">BONYUR @byUwUr</a>
         </p>
         <div class="d-flex flex-wrap gap-3">
-          <a class="link-body-emphasis link-offset-2" href="https://byuwur.co/privacy/dotview">Privacy</a> · <a class="link-body-emphasis link-offset-2" href="https://byuwur.co/cookies/dotview">Cookies</a> |
+          <a class="link-body-emphasis link-offset-2" href="https://byuwur.co/privacy/dotview">Privacy</a>
+          ·
+          <a class="link-body-emphasis link-offset-2" href="https://byuwur.co/cookies/dotview">Cookies</a>
+          |
           <a class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view/blob/main/LICENSE">MIT license</a>
-          <a class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view">Source &amp; contributions <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></a> |
-          <a class="link-body-emphasis link-offset-2" href="https://streamlabs.com/byuwur">Tip <i class="fa-solid fa-hand-holding-heart ms-1" aria-hidden="true"></i></a>
-          <a class="link-body-emphasis link-offset-2" href="https://github.com/sponsors/byuwur">Sponsor <i class="fa-brands fa-github ms-1" aria-hidden="true"></i></a>
-          <a class="link-body-emphasis link-offset-2" href="https://twitch.tv/byuwur">Subscribe <i class="fa-brands fa-twitch ms-1" aria-hidden="true"></i></a>
-          <a class="link-body-emphasis link-offset-2" href="https://paypal.me/byuwur">Donate <i class="fa-brands fa-paypal ms-1" aria-hidden="true"></i></a>
-          <a class="link-body-emphasis link-offset-2" href="https://ko-fi.com/byuwur">Buy me a pandebono <i class="fa-brands fa-ko-fi ms-1" aria-hidden="true"></i></a>
+          <a class="link-body-emphasis link-offset-2" href="https://github.com/byuwur/yaml.view">
+            Source &amp; contributions
+            <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
+          </a>
+          |
+          <a class="link-body-emphasis link-offset-2" href="https://streamlabs.com/byuwur">
+            Tip
+            <i class="fa-solid fa-hand-holding-heart ms-1" aria-hidden="true"></i>
+          </a>
+          <a class="link-body-emphasis link-offset-2" href="https://github.com/sponsors/byuwur">
+            Sponsor
+            <i class="fa-brands fa-github ms-1" aria-hidden="true"></i>
+          </a>
+          <a class="link-body-emphasis link-offset-2" href="https://twitch.tv/byuwur">
+            Subscribe
+            <i class="fa-brands fa-twitch ms-1" aria-hidden="true"></i>
+          </a>
+          <a class="link-body-emphasis link-offset-2" href="https://paypal.me/byuwur">
+            Donate
+            <i class="fa-brands fa-paypal ms-1" aria-hidden="true"></i>
+          </a>
+          <a class="link-body-emphasis link-offset-2" href="https://ko-fi.com/byuwur">
+            Buy me a pandebono
+            <i class="fa-brands fa-ko-fi ms-1" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </footer>
@@ -1900,7 +2000,10 @@ import "@byuwur/yaml.view/style.css";
                 // GA4 needs an HTTPS document. Drop the parent URL parameters before running the tag.
                 doc.open();
                 owner.contentWindow.history.replaceState(null, "", "/");
-                doc.write(/* HTML */ `<!doctype html>${frameTemplate.innerHTML}`);
+                doc.write(/* HTML */ `
+                  <!doctype html>
+                  ${frameTemplate.innerHTML}
+                `);
                 doc.close();
               } catch {
                 stop(false);
@@ -1921,7 +2024,9 @@ import "@byuwur/yaml.view/style.css";
               script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurement;
               owner.contentDocument.head.append(script);
             };
-            owner.srcdoc = /* HTML */ `<!doctype html>`;
+            owner.srcdoc = /* HTML */ `
+              <!doctype html>
+            `;
             document.body.append(owner);
           }
           if (frameReady) frame.contentWindow[disable] = false;
