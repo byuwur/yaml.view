@@ -1255,6 +1255,7 @@ import "@byuwur/yaml.view/style.css";
           return JSON.stringify(
             {
               ...previewAppearance(),
+              sourceType: "text",
               fontFamily: field("preview-font"),
               lineHeight: field("preview-leading") === null ? null : Number(field("preview-leading")),
               controlsFont: field("preview-controls-font") || "ui-monospace, monospace",
