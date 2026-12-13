@@ -4338,10 +4338,35 @@ THE SOFTWARE.
     if (typeof input === "string") return /^(?:https?:\/\/|\.{1,2}\/|\/(?![/*]))[^\s]+$/i.test(input) ? input : undefined;
     if (input && Object.hasOwn(input, "url") && typeof input.url === "string" && Object.keys(input).length === 1) return input.url.trim() || undefined;
   };
+  // Count the actual response bytes, including when compression or missing headers hide the size.
+  const readSource = async (response, limitMiB) => {
+    if (!response.ok) {
+      response.body?.cancel().catch(() => {});
+      throw new Error(`Unable to load source: HTTP ${response.status}.`);
+    }
+    if (!response.body) return "";
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let bytes = 0;
+    let text = "";
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) return text + decoder.decode();
+        bytes += value.byteLength;
+        if (bytes > limitMiB * 1024 * 1024) {
+          reader.cancel().catch(() => {});
+          throw new RangeError(`Source exceeds ${limitMiB} MiB.`);
+        }
+        text += decoder.decode(value, { stream: true });
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  };
   const fetchSource = async (url, signal) => {
     const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error(`Unable to load source: HTTP ${response.status}.`);
-    return response.text();
+    return readSource(response, 3);
   };
 
   function byYAMLviewer(element, source, options = {}) {
