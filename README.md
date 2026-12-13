@@ -349,12 +349,12 @@ Search matches displayed keys/scalars/types/references and expands ancestor path
 
 ### YAML options and limits
 
-| Option        | Default | Behavior                                                                      |
-| ------------- | ------- | ----------------------------------------------------------------------------- |
-| `collapsible` | `true`  | Show disclosure controls; false keeps every node expanded.                    |
-| `collapsed`   | `false` | Initially close collection disclosures.                                       |
-| `search`      | `false` | Case-insensitive substring search. Clearing restores initial collapse policy. |
-| `copyValues`  | `false` | Show value copy buttons.                                                      |
+| Option        | Default | Behavior                                                                                      |
+| ------------- | ------- | --------------------------------------------------------------------------------------------- |
+| `collapsible` | `true`  | Show disclosure controls; false keeps every node expanded.                                    |
+| `collapsed`   | `false` | Initially close collection disclosures.                                                       |
+| `search`      | `false` | Case-insensitive substring search. Clearing the search restores the previous expansion state. |
+| `copyValues`  | `false` | Show value copy buttons.                                                                      |
 
 Expand/collapse affects displayed collections only. Limits: 1 million source characters, depth 100, 1,000 aliases per document, 10,000 total processed merge keys, 100 documents, and 50,000 displayed graph records. Shared containers are indexed once; parser-specific limits may reject input sooner.
 
@@ -374,16 +374,16 @@ The private `YAMLparser` block comes verbatim from `js-yaml@5.4.3/dist/js-yaml.c
 
 ### Shared controls and lifecycle
 
-| Option             | Default     | Behavior                                                                                                                                                   |
-| ------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `animations`       | `true`      | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |
-| `appearAnimation`  | `false`     | Fade the viewer in on each render when `animations` is enabled. Initial rendering remains immediate by default.                                            |
-| `toolbar`          | `true`      | Show the viewer header; secondary tools are configured separately.                                                                                         |
-| `credits`          | `true`      | Show attribution in the header.                                                                                                                            |
-| `displayContainer` | `true`      | Show the content panel frame and inner horizontal padding. `false` also hides status information.                                                          |
-| `statusBar`        | `true`      | Show counts and metadata when `displayContainer` is true. With `statusBar: false`, loading and empty results remain visible; errors always remain visible. |
-| `expandCollapse`   | `false`     | Show Expand all / Collapse all.                                                                                                                            |
-| `theme`            | Container   | Initial `"light"` or `"dark"` mode class.                                                                                                                  |
+| Option             | Default             | Behavior                                                                                                                                                   |
+| ------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `animations`       | `true`              | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |
+| `appearAnimation`  | `false`             | Fade the viewer in on each render when `animations` is enabled. Initial rendering remains immediate by default.                                            |
+| `toolbar`          | `true`              | Show the viewer header; secondary tools are configured separately.                                                                                         |
+| `credits`          | `true`              | Show attribution in the header.                                                                                                                            |
+| `displayContainer` | `true`              | Show the content panel frame and inner horizontal padding. `false` also hides status information.                                                          |
+| `statusBar`        | `true`              | Show counts and metadata when `displayContainer` is true. With `statusBar: false`, loading and empty results remain visible; errors always remain visible. |
+| `expandCollapse`   | `false`             | Show Expand all / Collapse all.                                                                                                                            |
+| `theme`            | Container           | Initial `"light"` or `"dark"` mode class.                                                                                                                  |
 | `palette`          | Container or GitHub | Initial `data-theme` palette, including custom CSS names.                                                                                                  |
 | `fontSize`         | Container           | Number in rem or a CSS size such as `"1.25em"` or `"20px"`; bounded to `0.5rem`-`3rem`.                                                                    |
 | `themeToggle`      | `true`              | Show the theme toggle.                                                                                                                                     |

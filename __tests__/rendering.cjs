@@ -115,5 +115,19 @@ test("YAML library", { timeout: 30000 }, async (t) => {
     assert.equal(await page.locator(".byVIEWcopy").isDisabled(), true);
   });
 
+  await t.test("clearing search restores the reader's collapsed branches", async () => {
+    await page.evaluate(() => byYAMLviewer(root, "base:\n  name: alpha\nother: beta", { search: true, collapsed: false }).ready);
+    const branch = page.locator("details").nth(1);
+    await branch.evaluate((entry) => {
+      entry.open = false;
+    });
+    const search = page.getByRole("searchbox");
+    for (const query of ["alpha", "alp", ""]) {
+      await search.fill(query);
+      await page.waitForSelector('#viewer[aria-busy="false"]');
+      assert.equal(await branch.evaluate((entry) => entry.open), Boolean(query));
+    }
+  });
+
   assert.deepEqual(errors, [], "No uncaught browser errors");
 });

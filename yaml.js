@@ -4408,7 +4408,8 @@ THE SOFTWARE.
     panel.append(status, tree);
     state.content.append(actions, panel);
     let records = [],
-      generation = 0;
+      generation = 0,
+      savedBranches;
     // ===== RENDERING =====
     const render = async () => {
       // Each search supersedes earlier passes paused at cooperative checkpoints.
@@ -4416,6 +4417,9 @@ THE SOFTWARE.
         query = search.value.toLowerCase(),
         included = new Set();
       element.setAttribute("aria-busy", "true");
+      // The complete tree is rebuilt in document order. Search opens only its temporary paths.
+      if (query && !savedBranches) savedBranches = Array.from(tree.querySelectorAll("details"), (branch) => branch.open);
+      let branchIndex = 0;
       let matches = 0;
       for (let i = 0; i < records.length; i++) {
         if (!query || records[i].search.includes(query)) {
@@ -4438,7 +4442,7 @@ THE SOFTWARE.
         const foldable = hasChildren && collapsible;
         const wrapper = node(foldable ? "details" : "div", "byYAMLnode");
         const header = node(foldable ? "summary" : "div", "byYAMLheader");
-        if (foldable) wrapper.open = Boolean(query) || !options.collapsed;
+        if (foldable) wrapper.open = Boolean(query) || (savedBranches?.[branchIndex++] ?? !options.collapsed);
         header.append(node("span", "byYAMLkey", record.label), ": ");
         const value = record.reference
           ? `↪ reference #${record.reference}`
@@ -4465,6 +4469,7 @@ THE SOFTWARE.
       if (!state.active || generation !== version) return false;
       // Commit only a complete tree; canceled passes never expose partial results.
       tree.replaceChildren(fragment);
+      if (!query) savedBranches = undefined;
       state.syncStatus = () => {
         const { statusBar = true } = options;
         status.hidden = !statusBar && records.length > 0 && (!query || matches > 0);
@@ -4516,6 +4521,7 @@ THE SOFTWARE.
         }
         if (Object.hasOwn(changes, "statusBar")) state.syncStatus?.();
         if ("collapsed" in changes) {
+          savedBranches = undefined;
           for (const branch of tree.querySelectorAll("details")) branch.open = Boolean(search.value) || !options.collapsed;
         }
         if (redraw) {
