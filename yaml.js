@@ -15,10 +15,10 @@
   // ===== METADATA =====
   byYAMLviewer.VERSION = "2.8"; // 2026-12-11
   // Mirrored helpers are checked by code.view/.github/scripts/check-family.mjs.
-  const componentName = "YAML.view";
-  const themeFile = "yaml";
-  const documentClass = "byYAMLdocument";
-  const contentSelector = ":scope > .byVIEWcontent";
+  const COMPONENT_NAME = "YAML.view";
+  const THEME_FILE = "yaml";
+  const DOCUMENT_CLASS = "byYAMLdocument";
+  const CONTENT_SELECTOR = ":scope > .byVIEWcontent";
   byYAMLviewer.PARSER_VERSION = "5.4.3"; // 2026-11-04
 
   /* Bundled js-yaml 5.4.3, private and unmodified.
@@ -3874,7 +3874,7 @@ THE SOFTWARE.
   const pause = () => new Promise((resolve) => setTimeout(resolve, 0));
 
   // --- APPEARANCE ---
-  const extraPalettes = new Set([
+  const EXTRA_PALETTES = new Set([
     "dracula",
     "darcula",
     "nord",
@@ -3922,11 +3922,11 @@ THE SOFTWARE.
   ]);
   const warnedPalettes = new Set();
   const warnMissingThemes = (element, palette = element.dataset.theme) => {
-    if (!extraPalettes.has(palette) || warnedPalettes.has(palette)) return;
+    if (!EXTRA_PALETTES.has(palette) || warnedPalettes.has(palette)) return;
     const document = element.ownerDocument;
-    if (document.defaultView.getComputedStyle(document.documentElement).getPropertyValue(`--by-${themeFile}-themes-loaded`).trim() === "1") return;
+    if (document.defaultView.getComputedStyle(document.documentElement).getPropertyValue(`--by-${THEME_FILE}-themes-loaded`).trim() === "1") return;
     warnedPalettes.add(palette);
-    console.warn(`${componentName}: Palette "${palette}" requires ${themeFile}.themes.css. Import it after ${themeFile}.css. https://${themeFile}.byuwur.co/`);
+    console.warn(`${COMPONENT_NAME}: Palette "${palette}" requires ${THEME_FILE}.themes.css. Import it after ${THEME_FILE}.css. https://${THEME_FILE}.byuwur.co/`);
   };
 
   const getLocalTheme = (target) => {
@@ -3958,7 +3958,7 @@ THE SOFTWARE.
 
   const applyContentAppearance = (element, options, content) => {
     const size = applyAppearance(element, options);
-    const previous = element.querySelector(contentSelector);
+    const previous = element.querySelector(CONTENT_SELECTOR);
     content.style.fontSize = size || previous?.style.fontSize || "";
     content.dataset.byViewDefaultFontSize = size || previous?.dataset.byViewDefaultFontSize || "";
   };
@@ -3994,17 +3994,17 @@ THE SOFTWARE.
    */
   const createThemeToggle = (element) => {
     // Capture the legacy stylesheet directory, light/dark mode and query or fragment separately so toggling replaces only the mode.
-    const themePattern = new RegExp(`^([^?#]*/)?${themeFile}\\.(light|dark)\\.css([?#].*)?$`, "i");
-    const stylesheet = [document.getElementById("byVIEWtheme"), ...document.querySelectorAll('link[rel~="stylesheet"]')].find((link) => link && themePattern.test(link.getAttribute("href") || ""));
-    const legacyTheme = () => (stylesheet?.isConnected ? (stylesheet.getAttribute("href") || "").match(themePattern) : null);
+    const THEME_PATTERN = new RegExp(`^([^?#]*/)?${THEME_FILE}\\.(light|dark)\\.css([?#].*)?$`, "i");
+    const stylesheet = [document.getElementById("byVIEWtheme"), ...document.querySelectorAll('link[rel~="stylesheet"]')].find((link) => link && THEME_PATTERN.test(link.getAttribute("href") || ""));
+    const legacyTheme = () => (stylesheet?.isConnected ? (stylesheet.getAttribute("href") || "").match(THEME_PATTERN) : null);
     const getTheme = () => getLocalTheme(element) || legacyTheme()?.[2].toLowerCase() || "light";
     const button = createThemeButton();
     const sync = () => {
       const next = getTheme() === "dark" ? "light" : "dark";
-      const toggles = !getLocalTheme(element) && legacyTheme() ? [button, ...document.querySelectorAll(`.${documentClass} > .byVIEWtoolbar > .byVIEWcontrols > .byVIEWthemeToggle`)] : [button];
+      const toggles = !getLocalTheme(element) && legacyTheme() ? [button, ...document.querySelectorAll(`.${DOCUMENT_CLASS} > .byVIEWtoolbar > .byVIEWcontrols > .byVIEWthemeToggle`)] : [button];
       for (const toggle of toggles) {
         // A legacy link must not change the controls of independently themed viewers.
-        if (toggle !== button && getLocalTheme(toggle.closest(`.${documentClass}`))) continue;
+        if (toggle !== button && getLocalTheme(toggle.closest(`.${DOCUMENT_CLASS}`))) continue;
         toggle.title = `Switch to ${next} theme`;
         toggle.setAttribute("aria-label", toggle.title);
       }
@@ -4015,7 +4015,7 @@ THE SOFTWARE.
         const href = stylesheet.getAttribute("href");
         stylesheet.setAttribute(
           "href",
-          href.replace(themePattern, (_, path = "", theme, suffix = "") => `${path}${themeFile}.${next}.css${suffix}`)
+          href.replace(THEME_PATTERN, (_, path = "", theme, suffix = "") => `${path}${THEME_FILE}.${next}.css${suffix}`)
         );
       } else {
         // Preserve attribute-only themes and keep existing mode classes in sync.
@@ -4141,7 +4141,7 @@ THE SOFTWARE.
     controls.setAttribute("aria-label", "Viewer controls");
     const info = node("small", "byVIEWinfo");
     for (const [text, href] of [
-      [componentName, `https://github.com/byuwur/${themeFile}.view`],
+      [COMPONENT_NAME, `https://github.com/byuwur/${THEME_FILE}.view`],
       ["@byUwUr", "https://byuwur.co"]
     ]) {
       const link = node("a", "", text);
@@ -4292,7 +4292,7 @@ THE SOFTWARE.
       if (instances.get(element) === state) {
         instances.delete(element);
         element.replaceChildren();
-        element.classList.remove(documentClass, "byVIEWplain", "byVIEWcompact", "byVIEWbottom", "byVIEWmotion", "byVIEWappear", "byVIEWready");
+        element.classList.remove(DOCUMENT_CLASS, "byVIEWplain", "byVIEWcompact", "byVIEWbottom", "byVIEWmotion", "byVIEWappear", "byVIEWready");
         element.removeAttribute("aria-busy");
       }
     };
@@ -4312,7 +4312,7 @@ THE SOFTWARE.
       return state;
     }
     element.replaceChildren();
-    element.classList.add(documentClass);
+    element.classList.add(DOCUMENT_CLASS);
     element.classList.toggle("byVIEWplain", !displayContainer);
     const appear = syncMotion(element, options);
     if (painted && !appear) element.classList.add("byVIEWready");
