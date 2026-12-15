@@ -42,17 +42,18 @@
     <meta name="twitter:image" content="https://yaml.byuwur.co/prev.jpg" />
     <meta name="twitter:image:alt" content="YAML.view playground showing YAML source and its expandable tree." />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@byuwur/code.view@latest/code.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/shards.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/_fonts.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/_transitions.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/pickr.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/fontawesome.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/animate.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/css/shards.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/_fonts.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/_transitions.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/_privacy.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/css/pickr.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/css/fontawesome.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/css/animate.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/@byuwur/code.view@latest/code.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/js/pickr.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/js/popper.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/js/bootstrap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/js/pickr.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/js/popper.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/js/bootstrap.min.js" defer></script>
   </head>
 
   <body>
@@ -2180,7 +2181,7 @@ import "@byuwur/yaml.view/style.css";
           const initialize = () => {
             loadingControls = false;
             if (!page) return;
-            controls = window.byCommon.initPrivacyControls({
+            controls = window.byPrivacy.init({
               policyURL: "https://byuwur.co/privacy/dotview",
               cookiesURL: "https://byuwur.co/cookies/dotview",
               message:
@@ -2190,14 +2191,14 @@ import "@byuwur/yaml.view/style.css";
             });
             sync();
           };
-          if (window.byCommon?.initPrivacyControls) {
+          if (window.byPrivacy?.initialized) {
             initialize();
             return;
           }
           loadingControls = true;
           const script = document.createElement("script");
           script.referrerPolicy = "no-referrer";
-          script.src = "https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/_privacy.min.js";
+          script.src = "https://cdn.jsdelivr.net/gh/byuwur/spa.js@v23/_privacy.min.js";
           script.onload = initialize;
           script.onerror = () => {
             loadingControls = false;
