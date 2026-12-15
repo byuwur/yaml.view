@@ -60,7 +60,9 @@ test("YAML playground loads, updates, and copies a starter", { timeout: 30000 },
     } catch (error) {
       // Project distributions are generated; test their authored counterparts locally.
       if (error.code !== "ENOENT") throw error;
-      body = await fs.readFile(target.replace(/\.min(?=\.(?:css|js)$)/, ""));
+      const suffix = [".min.js", ".min.css"].find((ext) => target.endsWith(ext));
+      if (!suffix) throw error;
+      body = await fs.readFile(target.slice(0, -suffix.length) + path.extname(target));
     }
     const contentType =
       {
@@ -190,10 +192,10 @@ test("YAML playground loads, updates, and copies a starter", { timeout: 30000 },
   assert.match(await page.evaluate(() => window.copiedHTML), /yaml(?:\.min)?\.js/);
   const readme = (await fs.readFile(path.join(root, "README.md"), "utf8")).replaceAll("\r\n", "\n");
   const choices = page.getByRole("group", { name: "Starter framework" });
-  const frameworks = ["HTML", "Vanilla JS", "React", "Angular", "Vue", "Svelte", "Solid", "Preact", "Next.js", "Nuxt", "SvelteKit", "Astro", "Web Components"];
+  const FRAMEWORKS = ["HTML", "Vanilla JS", "React", "Angular", "Vue", "Svelte", "Solid", "Preact", "Next.js", "Nuxt", "SvelteKit", "Astro", "Web Components"];
   assert.deepEqual(
     (await choices.locator("label").allTextContents()).map((label) => label.trim()),
-    frameworks
+    FRAMEWORKS
   );
   const [firstChoice, secondChoice, row, codeBox] = await Promise.all([
     choices.locator("label").nth(0).boundingBox(),

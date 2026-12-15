@@ -1196,7 +1196,7 @@ import "@byuwur/yaml.view/style.css";
       "use strict";
 
       document.addEventListener("DOMContentLoaded", () => {
-        const endScript = "</" + "script>";
+        const END_SCRIPT = "</" + "script>";
         const controlTooltips = [];
         if (window.bootstrap?.Tooltip && typeof window.Popper?.createPopper === "function") {
           document.querySelectorAll('#viewer-options label[data-bs-toggle="tooltip"]').forEach((label) => {
@@ -1222,15 +1222,15 @@ import "@byuwur/yaml.view/style.css";
         const error = document.getElementById("source-error");
         const status = document.getElementById("render-status");
         // prettier-ignore
-        const samples = {
+        const SAMPLES = {
           default: {"name": "Default showcase", "source": "defaults: &defaults\n  active: true\n  retries: 3\nservice:\n  \u003c\u003c: *defaults\n  name: YAML.view\n  tags: [small, standalone]\n  notes: |\n    Keep things simple.\n    Make them useful.\n"},
           anchors: {"name": "Anchors & aliases", "source": "defaults: &base\n  retries: 3\n  active: true\nservice:\n  \u003c\u003c: *base\n  name: example\n"},
           types: {"name": "Types & sequences", "source": "name: Andres\nactive: true\nscore: 10.5\nmissing: null\ntags: [simple, standalone]\n"},
           documents: {"name": "Multiple documents", "source": "---\nname: first\nnotes: |\n  Two lines.\n  One string.\n---\nname: second\n"},
         };
-        source.value = samples.default.source;
+        source.value = SAMPLES.default.source;
         const initialSource = source.value;
-        const defaults = {
+        const DEFAULTS = {
           toolbar: true,
           credits: true,
           fontSizeControls: true,
@@ -1378,7 +1378,7 @@ import "@byuwur/yaml.view/style.css";
         border: 0;
       }
     </style>
-    ${`<script src="yaml.js">${endScript}`}
+    ${`<script src="yaml.js">${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1508,7 +1508,7 @@ import "@byuwur/yaml.view/style.css";
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>YAML.view</title>
     <link rel="stylesheet" href="${base}yaml${min}.css">
-    ${`<script src="${base}yaml${min}.js" defer>${endScript}`}
+    ${`<script src="${base}yaml${min}.js" defer>${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1517,10 +1517,10 @@ import "@byuwur/yaml.view/style.css";
         byYAMLviewer(
           document.getElementById("viewer"),
           ${jsString(initialSource)},
-          ${JSON.stringify(defaults, null, 2).replaceAll("\n", "\n          ")}
+          ${JSON.stringify(DEFAULTS, null, 2).replaceAll("\n", "\n          ")}
         );
       });
-    ${endScript}`}
+    ${END_SCRIPT}`}
   </body>
 </html>`);
           document.getElementById("install-note").textContent = cdn ? "CDN updates may take time to reach caches." : "Place the HTML beside yaml.js and yaml.css.";
@@ -1615,7 +1615,7 @@ import "@byuwur/yaml.view/style.css";
 
         document.querySelectorAll("[data-example]").forEach((button) =>
           button.addEventListener("click", () => {
-            const example = samples[button.dataset.example];
+            const example = SAMPLES[button.dataset.example];
             ++sourceVersion;
             source.value = example.source;
 
@@ -1715,13 +1715,13 @@ import "@byuwur/yaml.view/style.css";
           const editor = document.getElementById("custom-theme-css");
           const themeStatus = document.getElementById("theme-status");
           const selector = `.by${name.toUpperCase()}document`;
-          const bg = "--by-view-document-bg";
+          const BACKGROUND_PROPERTY = "--by-view-document-bg";
           const ink = name === "md" ? "--by-md-text" : name === "json" ? "--by-json-text" : "--by-view-text";
-          const properties = ["font-family", "font-size", "line-height", "--by-view-controls-font", bg, "--by-view-container-bg", ink];
+          const PROPERTIES = ["font-family", "font-size", "line-height", "--by-view-controls-font", BACKGROUND_PROPERTY, "--by-view-container-bg", ink];
           const declarations = () => {
             const rules = fields.map((field, index) => {
               const value = field.id === "preview-controls-font" ? field.querySelector("input:checked").value : field.value;
-              return [properties[index], field.checkValidity() ? value : ""];
+              return [PROPERTIES[index], field.checkValidity() ? value : ""];
             });
             if (!["md", "json"].includes(name)) rules.push(["--by-view-content-font", rules[0][1]], ["--by-view-line-height", rules[2][1]]);
             return rules.filter(([property, value]) => property !== "font-size" && value);
@@ -1742,7 +1742,7 @@ import "@byuwur/yaml.view/style.css";
                 document.body.appendChild(probe);
                 const style = document.defaultView.getComputedStyle(probe);
                 const rules = [...style]
-                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !/font|line-height/.test(property))
+                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !property.includes("font") && !property.includes("line-height"))
                   .sort()
                   .map((property) => `  ${property}: ${style.getPropertyValue(property).trim()};`)
                   .join("\n");
