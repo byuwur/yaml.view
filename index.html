@@ -609,8 +609,7 @@ const host = document.createElement("div");
 document.body.append(host);
 const view = createInstance(host, "name: Example");
 await view.ready;
-// Call view.update(value, options) for changes and view.destroy() on unmount.</textarea
-            >
+// Call view.update(value, options) for changes and view.destroy() on unmount.</textarea>
             <textarea id="example-element" data-language="javascript">
 import { defineElement } from "@byuwur/yaml.view/element";
 import "@byuwur/yaml.view/style.css";
@@ -618,8 +617,7 @@ import "@byuwur/yaml.view/style.css";
 const YAMLview = defineElement();
 const element = new YAMLview();
 element.value = "name: Example";
-document.body.append(element);</textarea
-            >
+document.body.append(element);</textarea>
             <textarea id="example-react" data-language="jsx">
 import React from "react";
 import YAMLview from "@byuwur/yaml.view/react";
@@ -628,8 +626,7 @@ import "@byuwur/yaml.view/style.css";
 export default function App() {
   const value = "name: Example";
   return <YAMLview value={value} />;
-}</textarea
-            >
+}</textarea>
             <textarea id="example-preact" data-language="jsx">
 import React from "react";
 import YAMLview from "@byuwur/yaml.view/react";
@@ -640,8 +637,7 @@ export function App() {
   return <YAMLview value={value} />;
 }
 
-export default App;</textarea
-            >
+export default App;</textarea>
             <textarea id="example-vue" data-language="html">
 &lt;script setup>
 import YAMLview from "@byuwur/yaml.view/vue";
@@ -652,8 +648,7 @@ const value = "name: Example";
 
 <template>
   <YAMLview :value="value" />
-</template></textarea
-            >
+</template></textarea>
             <textarea id="example-svelte" data-language="html">
 &lt;script>
   import YAMLview from "@byuwur/yaml.view/svelte";
@@ -662,8 +657,7 @@ const value = "name: Example";
   const value = "name: Example";
 &lt;/script>
 
-<YAMLview {value} /></textarea
-            >
+<YAMLview {value} /></textarea>
             <textarea id="example-angular" data-language="typescript">
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
@@ -680,8 +674,7 @@ class App {
   value = "name: Example";
 }
 
-bootstrapApplication(App).catch(console.error);</textarea
-            >
+bootstrapApplication(App).catch(console.error);</textarea>
             <textarea id="example-solid" data-language="jsx">
 import YAMLview from "@byuwur/yaml.view/solid";
 import "@byuwur/yaml.view/style.css";
@@ -689,8 +682,7 @@ import "@byuwur/yaml.view/style.css";
 export default function App() {
   const value = "name: Example";
   return <YAMLview value={value} />;
-}</textarea
-            >
+}</textarea>
             <textarea id="example-next" data-language="jsx">
 "use client";
 
@@ -701,8 +693,7 @@ import "@byuwur/yaml.view/style.css";
 export default function App() {
   const value = "name: Example";
   return <YAMLview value={value} />;
-}</textarea
-            >
+}</textarea>
             <textarea id="example-astro" data-language="html">
 ---
 import { YAMLview } from "@byuwur/yaml.view/element";
@@ -713,8 +704,7 @@ import "@byuwur/yaml.view/style.css";
 &lt;script>
   import { defineElement } from "@byuwur/yaml.view/element";
   defineElement();
-&lt;/script></textarea
-            >
+&lt;/script></textarea>
           </template>
           <div class="code-box border">
             <div class="code-toolbar bg-body-tertiary ps-2 pe-3 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
@@ -1893,14 +1883,51 @@ import "@byuwur/yaml.view/style.css";
         }
 
         const PORTFOLIO_PATHS = [
-          "/en", "/es", "/ja", "/v1", "/v1/en", "/v1/es", "/v1/ja",
-          "/privacy", "/privacy/dotview", "/privacy/stream.html", "/privacy/stream.fgc", "/privacy/files.host",
-          "/cookies", "/cookies/dotview", "/cookies/stream.html", "/cookies/stream.fgc", "/cookies/files.host"
+          "/en",
+          "/es",
+          "/ja",
+          "/v1",
+          "/v1/en",
+          "/v1/es",
+          "/v1/ja",
+          "/privacy",
+          "/privacy/dotview",
+          "/privacy/stream.html",
+          "/privacy/stream.fgc",
+          "/privacy/files.host",
+          "/cookies",
+          "/cookies/dotview",
+          "/cookies/stream.html",
+          "/cookies/stream.fgc",
+          "/cookies/files.host"
         ];
         const STREAM_PATHS = [
-          "/main", "/controller", "/keyboard", "/popup", "/clock", "/timer", "/webcam", "/ticker", "/watermark",
-          "/lower-thirds", "/qr", "/reminder", "/badge", "/credits", "/schedule", "/sponsors", "/info", "/effects",
-          "/hud", "/timeline", "/randomizer", "/quotes", "/shortcuts", "/chat", "/counter", "/now-playing"
+          "/main",
+          "/controller",
+          "/keyboard",
+          "/popup",
+          "/clock",
+          "/timer",
+          "/webcam",
+          "/ticker",
+          "/watermark",
+          "/lower-thirds",
+          "/qr",
+          "/reminder",
+          "/badge",
+          "/credits",
+          "/schedule",
+          "/sponsors",
+          "/info",
+          "/effects",
+          "/hud",
+          "/timeline",
+          "/randomizer",
+          "/quotes",
+          "/shortcuts",
+          "/chat",
+          "/counter",
+          "/now-playing"
         ];
 
         function safeReferrer(value) {
