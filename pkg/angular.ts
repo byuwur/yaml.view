@@ -2,7 +2,7 @@
  * File: pkg/angular.ts
  * Desc: Connects Angular input changes and view lifecycle hooks to the package binding.
  * Deps: @angular/core, ./binding.mjs.
- * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
  */
 
 import type { OnChanges, OnDestroy } from "@angular/core";

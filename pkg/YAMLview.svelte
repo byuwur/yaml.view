@@ -2,7 +2,7 @@
   File: pkg/YAMLview.svelte
   Desc: Connects Svelte props and component lifecycle hooks to the package binding.
   Deps: ./binding.mjs, Svelte.
-  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+  Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
 -->
 
 <script>

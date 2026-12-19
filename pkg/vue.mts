@@ -2,7 +2,7 @@
  * File: pkg/vue.mts
  * Desc: Connects Vue props and component lifecycle hooks to the package binding.
  * Deps: vue, ./binding.mjs.
- * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
  */
 
 import type { ComponentPublicInstance, HTMLAttributes } from "vue";

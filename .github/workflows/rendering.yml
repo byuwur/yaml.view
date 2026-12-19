@@ -1,7 +1,7 @@
 # File: .github/workflows/rendering.yml
 # Desc: Runs the rendering and playground checks in CI.
 # Deps: GitHub Actions, actions/checkout@v4, actions/setup-node@v4.
-# Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+# Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
 
 name: Rendering checks
 

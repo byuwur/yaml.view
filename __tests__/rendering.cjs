@@ -2,7 +2,7 @@
  * File: __tests__/rendering.cjs
  * Desc: Bounded, offline checks for the public YAML renderer contract.
  * Deps: node:assert/strict, node:path, node:test, playwright.
- * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
  */
 const assert = require("node:assert/strict");
 const path = require("node:path");

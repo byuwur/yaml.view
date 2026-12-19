@@ -3,7 +3,7 @@
  * File: pkg/react.mts
  * Desc: Connects React props and component lifecycle hooks to the package binding.
  * Deps: react, ./binding.mjs.
- * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
  */
 
 import type { HTMLAttributes, ReactElement } from "react";

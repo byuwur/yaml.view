@@ -2,7 +2,7 @@
  * File: pkg/verify.mjs
  * Desc: Checks the package exports, declarations and framework adapters.
  * Deps: Node.js, esbuild, Playwright and the package archive under test.
- * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
  */
 
 import { build } from "esbuild";
