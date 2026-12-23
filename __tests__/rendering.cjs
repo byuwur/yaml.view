@@ -55,7 +55,7 @@ test("YAML library", { timeout: 30000 }, async (t) => {
   await t.test("reports singular and empty search results", async () => {
     await page.evaluate(() => byYAMLviewer(root, "fruit: pear", { search: true }).ready);
     const search = page.getByRole("searchbox");
-    const status = page.locator(".byVIEWstatus");
+    const status = page.locator('#viewer[aria-busy="false"] .byVIEWstatus');
     await search.fill("pear");
     assert.equal(await status.textContent(), "1 matching node");
     await search.fill("absent");
