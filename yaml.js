@@ -4217,11 +4217,24 @@ THE SOFTWARE.
     return update;
   };
 
-  // --- PARSING ---
-  // Keep mappings as Maps for complex keys; allow core/merge tags without arbitrary constructors.
-  const scalarText = (value) => (typeof value === "string" ? JSON.stringify(value) : value === null ? "null" : Number.isNaN(value) ? ".nan" : value === Infinity ? ".inf" : value === -Infinity ? "-.inf" : String(value));
-  const containerType = (value) => (value instanceof Map ? "mapping" : Array.isArray(value) ? "sequence" : null);
-  // Index each container identity once so aliases and cycles become bounded references.
+  // ===== PARSING =====
+  /** Quote strings and keep YAML spelling for non-finite numeric scalars. */
+  const scalarText = (value) => {
+    if (typeof value === "string") return JSON.stringify(value);
+    if (Number.isNaN(value)) return ".nan";
+    if (value === Infinity) return ".inf";
+    if (value === -Infinity) return "-.inf";
+    return String(value);
+  };
+
+  /** Return the YAML collection kind, or null for a scalar. */
+  const containerType = (value) => {
+    if (value instanceof Map) return "mapping";
+    if (Array.isArray(value)) return "sequence";
+    return null;
+  };
+
+  /** Index each container identity once so aliases and cycles become bounded references. */
   const yamlRecords = (documents) => {
     const records = [],
       seen = new WeakMap(),
@@ -4268,7 +4281,7 @@ THE SOFTWARE.
     }
     return records;
   };
-  // Parse the permitted schema and enforce both source and graph limits shared by parse() and rendering.
+  /** Enforce the same schema, source limits and graph limits for parse() and rendering. */
   const readYAML = (source) => {
     if (typeof source !== "string") throw new TypeError("YAML input must be a string.");
     if (source.length > 1000000) throw new RangeError("YAML exceeds 1 million characters.");
@@ -4282,8 +4295,12 @@ THE SOFTWARE.
     // The public parser shares graph limits with rendering, even when callers only request values.
     return { documents, records: yamlRecords(documents) };
   };
-  // Copy strings exactly; serialize other values semantically rather than claiming to preserve YAML spelling.
-  const copyYAML = (value) => (typeof value === "string" ? value : containerType(value) ? YAMLparser.dump(value, { schema: yamlSchema }) : scalarText(value));
+  /** Copy strings exactly and serialize collections with the parser's schema. */
+  const copyYAML = (value) => {
+    if (typeof value === "string") return value;
+    if (containerType(value)) return YAMLparser.dump(value, { schema: yamlSchema });
+    return scalarText(value);
+  };
 
   // ===== LIFECYCLE =====
   // Replace the previous owner and return its cancellable state. Only the current owner may clear the host.
@@ -4346,7 +4363,7 @@ THE SOFTWARE.
     return state;
   };
 
-  // --- PUBLIC API ---
+  // ===== PUBLIC API =====
   // Render YAML 1.2 core values, real Map keys, and bounded graph references.
   const sourceURL = (input, options) => {
     if (options?.sourceType === "text") return;
@@ -4463,15 +4480,13 @@ THE SOFTWARE.
         const header = node(foldable ? "summary" : "div", "byYAMLheader");
         if (foldable) wrapper.open = Boolean(query) || (savedBranches?.[branchIndex++] ?? !options.collapsed);
         header.append(node("span", "byYAMLkey", record.label), ": ");
-        const value = record.reference
-          ? `↪ reference #${record.reference}`
-          : containerType(record.value)
-            ? `${record.type} (${record.value.size ?? record.value.length}) #${record.index}`
-            : record.type === "entry"
-              ? ""
-              : scalarText(record.value);
+        const collection = containerType(record.value);
+        let value = "";
+        if (record.reference) value = `↪ reference #${record.reference}`;
+        else if (collection) value = `${record.type} (${record.value.size ?? record.value.length}) #${record.index}`;
+        else if (record.type !== "entry") value = scalarText(record.value);
         header.appendChild(node("span", `byYAMLvalue byYAML${record.type}`, value));
-        if (!containerType(record.value) && record.type !== "entry") header.appendChild(node("small", "byYAMLtype", record.type));
+        if (!collection && record.type !== "entry") header.appendChild(node("small", "byYAMLtype", record.type));
         if (copyValues && record.type !== "entry") copyButton(header, () => copyYAML(record.value), "Copy YAML value", "Copy value");
         wrapper.appendChild(header);
         if (hasChildren) {
@@ -4552,7 +4567,7 @@ THE SOFTWARE.
   }
 
   byYAMLviewer.parse = (source) => readYAML(source).documents;
-  // --- EXPORT ---
+  // ===== EXPORT =====
   global.byYAMLviewer = byYAMLviewer;
   byYAMLviewer.initialized = true;
 })(typeof window !== "undefined" ? window : this);
