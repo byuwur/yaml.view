@@ -3941,6 +3941,7 @@ THE SOFTWARE.
 
   /** Switch the instance mode without replacing its named palette unless one is supplied. */
   const setLocalTheme = (element, mode, palette) => {
+    element.removeAttribute("data-by-view-capture");
     element.classList.toggle("light", mode === "light");
     element.classList.toggle("dark", mode === "dark");
     if (palette != null) element.dataset.theme = palette;
@@ -3987,6 +3988,32 @@ THE SOFTWARE.
 
   // ===== CONTROLS =====
   // Mirrored across the family so each viewer can run without a shared runtime.
+  /** Fade one snapshot of this instance while its controls stay live. */
+  const fadeTheme = (element, button, apply) => {
+    // Two clicks before capture cancel each other.
+    if (element.hasAttribute("data-by-view-capture")) {
+      element.removeAttribute("data-by-view-capture");
+      return;
+    }
+    let scope = element;
+    if (!scope.startViewTransition) scope = element.ownerDocument;
+    if (!scope.startViewTransition || scope.activeViewTransition || !CSS.supports("selector(:active-view-transition-type(by-view-theme))")) return apply();
+    if (!parseFloat(getComputedStyle(element).getPropertyValue("--by-view-switch-duration"))) return apply();
+
+    element.setAttribute("data-by-view-capture", "");
+    const transition = scope.startViewTransition({
+      types: ["by-view-theme"],
+      update() {
+        if (!element.hasAttribute("data-by-view-capture")) return;
+        element.removeAttribute("data-by-view-capture");
+        if (element.contains(button)) apply();
+      }
+    });
+    transition.ready.catch(() => {
+      // A skipped capture still runs the update.
+    });
+  };
+
   /** Build the theme button. Its owner binds events and synchronizes the current mode. */
   const createThemeButton = () => {
     const button = node("button", "byVIEWthemeToggle");
@@ -4033,13 +4060,16 @@ THE SOFTWARE.
           "href",
           href.replace(THEME_PATTERN, (_, path = "", theme, suffix = "") => `${path}${THEME_FILE}.${next}.css${suffix}`)
         );
-      } else {
+        sync();
+        return;
+      }
+      fadeTheme(element, button, () => {
         // Preserve attribute-only themes and keep existing mode classes in sync.
         const palette = element.dataset.theme;
         if (!element.matches(".light, .dark") && (!palette || ["light", "dark"].includes(palette))) element.dataset.theme = next;
         else setLocalTheme(element, next, palette === "" ? next : undefined);
-      }
-      sync();
+        sync();
+      });
     });
     button.addEventListener("focus", sync);
     button.addEventListener("pointerenter", sync);

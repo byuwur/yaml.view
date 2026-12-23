@@ -11,17 +11,6 @@
    data-theme="light" / "dark" remain mode aliases and override mode classes. */
 
 /* ===== VIEWER ===== */
-@property --_view-paper {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --_view-surface {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
 /* Keep host layout transitions out; component rules below opt in to motion. */
 .byYAMLdocument,
 .byYAMLdocument *,
@@ -359,7 +348,7 @@
   pointer-events: none;
   border-radius: 50%;
   background: currentColor;
-  transition: transform var(--by-view-motion-duration, 0s) ease-out !important;
+  transition: transform var(--by-view-switch-duration, 0s) cubic-bezier(0.85, 0, 0.15, 1) !important;
 }
 
 .byYAMLdocument .byVIEWactions {
@@ -426,6 +415,7 @@
 /* Initial content is immediate unless the entrance animation is explicitly enabled. */
 .byYAMLdocument {
   --by-view-motion-duration: 0s;
+  --by-view-switch-duration: 0s;
 }
 .byYAMLdocument.byVIEWmotion {
   --by-view-motion-duration: 0.2s;
@@ -434,18 +424,34 @@
 .byYAMLdocument:not(.byVIEWready) {
   transition: none !important;
 }
-/* Interpolate the shared surfaces once, including inside scrolling content. */
-.byYAMLdocument.byVIEWready {
-  transition:
-    --_view-paper var(--by-view-motion-duration) linear,
-    --_view-surface var(--by-view-motion-duration) linear,
-    color var(--by-view-motion-duration) steps(2, jump-none),
-    opacity var(--by-view-motion-duration) ease !important;
+/* Fade the old instance alone. The page and live controls keep accepting input. */
+@keyframes by-view-theme-fade {
+  to {
+    opacity: 0;
+  }
 }
-.byYAMLdocument.byVIEWready .byVIEWstatus {
-  transition:
-    background-color var(--by-view-motion-duration) linear,
-    color var(--by-view-motion-duration) steps(2, jump-none) !important;
+:active-view-transition-type(by-view-theme) {
+  view-transition-name: none;
+  &::view-transition {
+    pointer-events: none;
+  }
+  &::view-transition-group(by-view) {
+    animation: none !important;
+  }
+  &::view-transition-old(by-view) {
+    animation: by-view-theme-fade 0.25s ease both !important;
+  }
+}
+.byYAMLdocument[data-by-view-capture] {
+  view-transition-name: by-view;
+}
+@media screen and (forced-colors: none) {
+  .byYAMLdocument.byVIEWmotion:not([data-theme="high-contrast"], .no-motion, .no-motion *) {
+    --by-view-switch-duration: 0.3s;
+  }
+}
+.byYAMLdocument.byVIEWready {
+  transition: opacity var(--by-view-motion-duration) ease !important;
 }
 .byYAMLdocument.byVIEWmotion.byVIEWappear:not(.byVIEWready) {
   opacity: 0;
