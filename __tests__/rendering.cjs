@@ -52,6 +52,16 @@ test("YAML library", { timeout: 30000 }, async (t) => {
     assert.match(await page.locator(".byYAMLtree").textContent(), /retries/);
   });
 
+  await t.test("reports singular and empty search results", async () => {
+    await page.evaluate(() => byYAMLviewer(root, "fruit: pear", { search: true }).ready);
+    const search = page.getByRole("searchbox");
+    const status = page.locator(".byVIEWstatus");
+    await search.fill("pear");
+    assert.equal(await status.textContent(), "1 matching node");
+    await search.fill("absent");
+    assert.equal(await status.textContent(), "0 matching nodes");
+  });
+
   await t.test("rejects malformed YAML and executable tags and keeps text inert", async () => {
     const result = await page.evaluate(async () => {
       const malformed = await byYAMLviewer(root, "a: [unclosed").ready;

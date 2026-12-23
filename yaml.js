@@ -4509,7 +4509,13 @@ THE SOFTWARE.
         status.hidden = !statusBar && records.length > 0 && (!query || matches > 0);
       };
       state.syncStatus();
-      status.textContent = records.length ? (query ? `${matches} matching nodes` : `${records.length} nodes (shared containers appear as references)`) : "No YAML documents.";
+      let message = "No YAML documents.";
+      if (records.length) {
+        const count = query ? matches : records.length;
+        const unit = count === 1 ? "node" : "nodes";
+        message = query ? `${count} matching ${unit}` : `${count} ${unit} (shared containers appear as references)`;
+      }
+      status.textContent = message;
       element.setAttribute("aria-busy", "false");
       return true;
     };
