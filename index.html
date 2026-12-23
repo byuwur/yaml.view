@@ -1686,7 +1686,8 @@ import "@byuwur/yaml.view/style.css";
       })();
 
       function getPreviewMode(target) {
-        return ["light", "dark"].includes(target.dataset.theme) ? target.dataset.theme : target.classList.contains("dark") ? "dark" : "light";
+        if (["light", "dark"].includes(target.dataset.theme)) return target.dataset.theme;
+        return target.classList.contains("dark") ? "dark" : "light";
       }
 
       function previewAppearance(defaultSize = null) {
@@ -1708,7 +1709,9 @@ import "@byuwur/yaml.view/style.css";
           const themeStatus = document.getElementById("theme-status");
           const selector = `.by${name.toUpperCase()}document`;
           const BACKGROUND_PROPERTY = "--by-view-document-bg";
-          const ink = name === "md" ? "--by-md-text" : name === "json" ? "--by-json-text" : "--by-view-text";
+          let ink = "--by-view-text";
+          if (name === "md") ink = "--by-md-text";
+          if (name === "json") ink = "--by-json-text";
           const PROPERTIES = ["font-family", "font-size", "line-height", "--by-view-controls-font", BACKGROUND_PROPERTY, "--by-view-container-bg", ink];
           const declarations = () => {
             const rules = fields.map((field, index) => {
